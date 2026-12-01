@@ -536,7 +536,7 @@ body.projects .plp{display:block}
     addEventListener('resize', bleed); tb.addEventListener('pointerenter', bleed);   // table is hidden at load, so measure on use
     const canHover = matchMedia('(hover:hover)');
     let x = 0, y = 0, px = 0, py = 0, raf = 0, shown = false;
-    const OX = 0, OY = -80;                           // pointer sits on the photo's left edge, centered vertically (photo is 160px tall)
+    const OX = 28, OY = -56;                          // photo sits up and to the right of the pointer
     const tick = () => {
       px += (x - px) * .22; py += (y - py) * .22;
       peek.style.transform = `translate3d(${px + OX}px,${py + OY}px,0)`;
