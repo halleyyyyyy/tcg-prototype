@@ -65,7 +65,7 @@ body:not(.projects) .nav-row a.on{color:inherit}
 .filters{margin-top:10px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .5s ease,transform .5s var(--ease)}
 body.projects.plp-in .filters{opacity:1;transform:none;pointer-events:auto}
 .contact{position:fixed;right:24px;top:24px;z-index:50;color:#fff;transition:color .7s ease,opacity .6s}
-@media (hover:hover){.contact:hover{opacity:.45}}
+@media (hover:hover){body .contact:hover,body.projects .contact:hover{color:var(--red);transition:color .25s ease}}
 body.projects .nav,body.projects .contact{color:var(--ink)}
 body.logo-open .nav{transform:translateX(calc(var(--navx-open) - var(--navx)))}
 body.projects .nav{transition:transform .85s var(--ease),color .7s ease,opacity .6s}
