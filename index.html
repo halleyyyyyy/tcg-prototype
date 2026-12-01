@@ -468,7 +468,7 @@ body.projects .plp{display:block}
     await wait(1300); if (run !== introRun) return;
     if (FADE_FIRST) {                                   // ?v=2: red fades to the image first, then the logo moves
       $('#curtain').classList.add('gone');
-      await wait(700); if (run !== introRun) return;
+      await wait(1300); if (run !== introRun) return;  // hold on the image with the full logo
       if (!isMobile()) { logo.classList.add('mono'); await wait(850); if (run !== introRun) return; }
     } else if (isMobile()) {                            // mobile: logo stays full and rises to the top as the red fades
       $('#curtain').classList.add('gone');
