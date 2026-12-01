@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Carpool Group — Prototype</title>
+<style>
+@font-face{font-family:Folio;src:url(fonts/FolioStd-Light.otf) format("opentype");font-weight:300}
+@font-face{font-family:Folio;src:url(fonts/FolioStd-Medium.otf) format("opentype");font-weight:500}
+@font-face{font-family:Folio;src:url(fonts/FolioStd-Bold.otf) format("opentype");font-weight:700}
+@font-face{font-family:Folio;src:url(fonts/FolioStd-ExtraBold.otf) format("opentype");font-weight:800}
+@font-face{font-family:Life;src:url(fonts/LifeLTStd-Roman.otf) format("opentype");font-weight:400}
+@font-face{font-family:Life;src:url(fonts/LifeLTStd-Italic.otf) format("opentype");font-weight:400;font-style:italic}
+@font-face{font-family:Life;src:url(fonts/LifeLTStd-Bold.otf) format("opentype");font-weight:700}
+
+:root{
+  --red:#EE3124;
+  --ink:#141414;
+  --ease:cubic-bezier(.22,.8,.18,1);
+  --ease-io:cubic-bezier(.7,0,.2,1);
+  --col:16.6667vw;      /* 240 @1440 */
+  --gut:6.6667vw;       /* 96  @1440 */
+  --big:40vw;           /* 576 @1440 */
+  --small:8.8889vw;     /* 128 @1440 */
+  /* nav sits on the (02) number column; logo-hover slides it to the (03) column */
+  --navx:calc(var(--gut)*2 + var(--col) - 48px);      /* 384 @1440 */
+  --navx-open:calc(var(--gut)*3 + var(--col)*2 - 48px); /* 720 @1440 */
+  --slide:5200ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink)}
+body{font-family:Folio,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:14px;line-height:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+body.projects{overflow:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+
+/* ---------- Logo (real wordmark, cropped to monogram) ---------- */
+.logo{--s:1;display:flex;align-items:flex-start;height:calc(var(--s)*32px);cursor:pointer}
+.logo .w{flex:none;overflow:hidden;height:calc(var(--s)*40px);width:calc(var(--s)*var(--fw)*1px);transition:width .85s var(--ease),margin .85s var(--ease)}
+.logo .w svg{display:block;width:calc(var(--s)*var(--fw)*1px);height:auto}
+.logo .w-the{--fw:77.2104;--mw:27;margin-right:calc(var(--s)*15.06px)}
+.logo .w-car{--fw:164.614;--mw:33;margin-right:calc(var(--s)*15.06px)}
+.logo .w-grp{--fw:130.048;--mw:32}
+.logo.mono .w{width:calc(var(--s)*var(--mw)*1px)}
+.logo.mono .w-the,.logo.mono .w-car{margin-right:calc(var(--s)*.5px)}
+
+/* ---------- Header ---------- */
+.head-bg{position:fixed;inset:0 0 auto 0;height:80px;background:#fff;z-index:45;opacity:0;pointer-events:none;transition:opacity .5s}
+body.projects.scrolled .head-bg{opacity:1}
+.logo-wrap{position:fixed;left:24px;top:24px;z-index:60;color:#fff;transform:translateY(calc(50vh - 47px));transition:transform 1.1s var(--ease-io),color .7s ease}
+body.projects .logo-wrap{transform:translateY(0);color:var(--ink)}
+.nav{position:fixed;left:var(--navx);top:24px;z-index:50;color:#fff;transition:transform .8s var(--ease),color .7s ease,opacity .6s}
+.nav-row{display:flex;gap:4px;white-space:nowrap}
+.nav-row a{transition:opacity .25s ease,color .5s ease}
+.nav-row:hover a{opacity:.45}
+.nav-row a:hover{opacity:1}
+.nav-row a.on{color:var(--red)}
+body:not(.projects) .nav-row a.on{color:inherit}
+.filters{margin-top:10px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .5s ease,transform .5s var(--ease)}
+body.projects.plp-in .filters{opacity:1;transform:none;pointer-events:auto}
+.contact{position:fixed;right:24px;top:24px;z-index:50;color:#fff;transition:color .7s ease,opacity .6s}
+.contact:hover{opacity:.45}
+body.projects .nav,body.projects .contact{color:var(--ink)}
+body.logo-open .nav{transform:translateX(calc(var(--navx-open) - var(--navx)))}
+body.projects .nav{transition:transform .85s var(--ease),color .7s ease,opacity .6s}
+
+/* ---------- Intro curtain ---------- */
+.curtain{position:fixed;inset:0;background:var(--red);z-index:55;opacity:1;transition:opacity .6s ease}
+.curtain.gone{opacity:0;pointer-events:none}
+.ui{transition:opacity .8s ease}
+body.intro .ui{opacity:0;pointer-events:none}
+
+/* ---------- Hero slideshow ---------- */
+.hero{position:fixed;inset:0;z-index:1;background:#000;transition:opacity .75s ease}
+body.projects .hero{opacity:0;pointer-events:none}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.hero-title{position:absolute;left:var(--navx);right:24px;top:calc(50% - 10px);display:flex;justify-content:space-between;align-items:flex-start;color:#fff;font-size:26px;line-height:26px;z-index:2}
+.ht-left{display:flex;gap:24px;white-space:nowrap}
+.swap{transition:opacity .38s ease,transform .55s var(--ease)}
+.swap.out{opacity:0;transform:translateX(-10px)}
+.swap.pre{opacity:0;transform:translateX(12px);transition:none}
+.dots{position:absolute;left:var(--navx);bottom:24px;display:flex;gap:4px;z-index:2}
+.dot{position:relative;width:32px;height:32px;color:#fff;font-size:9px;line-height:9px;display:grid;place-items:center}
+.dot span{opacity:.5;transition:opacity .3s;position:relative;top:.5px}
+.dot svg{position:absolute;inset:0;overflow:visible}
+.dot circle{fill:none;stroke-width:2}
+.dot .track{stroke:rgba(255,255,255,.35)}
+.dot .prog{stroke:#fff;stroke-dasharray:94.25;stroke-dashoffset:94.25;transform:rotate(-90deg);transform-origin:16px 16px}
+.dot.on span,.dot:hover span{opacity:1}
+.dot.on .prog{animation:ring var(--slide) linear forwards}
+body.paused .dot.on .prog{animation-play-state:paused}
+@keyframes ring{to{stroke-dashoffset:0}}
+body.projects .hero-title,body.projects .dots{opacity:0}
+
+
+/* ---------- Project listing ---------- */
+.plp{position:relative;z-index:2;display:none;padding-top:151px;background:#fff}
+body.projects .plp{display:block}
+.plp{transition:opacity .45s ease}
+.plp.leaving{opacity:0}
+.grid{transition:opacity .35s ease}
+.grid.fading{opacity:0}
+.row{display:flex;align-items:flex-start;gap:var(--gut);padding:0 var(--gut);margin-bottom:52px}
+.card{flex:none;width:var(--col);transition:width .75s var(--ease);cursor:pointer;
+  opacity:0;transform:translateY(24px)}
+.plp.in .card{opacity:1;transform:none;transition:width .75s var(--ease),opacity .7s ease calc(var(--i)*45ms),transform .9s var(--ease) calc(var(--i)*45ms)}
+.ph{aspect-ratio:3/2;overflow:hidden;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover}
+.cap{position:relative;width:var(--col);margin-top:16px;transition:opacity .3s ease}
+.num{position:absolute;left:-48px;top:0}
+.t{display:flex;flex-wrap:wrap;column-gap:8px;line-height:18px;margin-top:-2px}
+.s{font-family:Life,Georgia,serif;font-weight:400;font-size:14px;line-height:18px;margin-top:2px}
+.row[data-active] .card{width:var(--small)}
+.row[data-active] .card.is-active{width:var(--big)}
+.row[data-active] .card:not(.is-active) .cap{opacity:0;transition:opacity .15s ease}
+
+.addl{padding:44px 24px 96px;opacity:0;transform:translateY(20px);transition:opacity .8s ease .5s,transform 1s var(--ease) .5s}
+.plp.in .addl{opacity:1;transform:none}
+.addl h2{font-weight:800;font-size:40px;line-height:44px;letter-spacing:-.2px}
+.tbl{margin-top:48px;width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;width:23.3333vw}
+.tbl th:first-child,.tbl td:first-child{padding-left:24px;width:23.3333vw}
+.tbl th{font-size:14px;line-height:14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.tbl td{font-size:18px;line-height:18px;height:52px;border-bottom:2px solid var(--ink);transition:opacity .25s}
+.tbl td.serif{font-family:Life,Georgia,serif;font-weight:400}
+.tbl tbody:hover tr td{opacity:.4}
+.tbl tbody tr:hover td{opacity:1}
+
+.foot{background:var(--red);color:#fff;position:relative;height:175px;padding:24px}
+.foot .logo{--s:1.738;cursor:default}
+.foot .blurb{position:absolute;left:61.6667vw;top:30px;width:380px;font-family:Life,Georgia,serif;font-weight:400;font-size:14px;line-height:18px}
+.foot .legal{position:absolute;left:24px;bottom:22px;display:flex;gap:24px;font-family:Life,Georgia,serif;font-weight:400}
+.foot .links{position:absolute;left:61.6667vw;bottom:22px;font-family:Life,Georgia,serif;font-weight:400;line-height:19px}
+.foot .links2{position:absolute;left:73.3333vw;bottom:22px;line-height:19px}
+.foot .car{position:absolute;right:24px;top:50%;width:84px;height:127px;transform:translateY(-50%)}
+.foot a:hover{opacity:.6}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="intro">
+
+<template id="logo-tpl">
+  <span class="w w-the"><svg width="77.2104" height="31.0646" viewBox="0 0 77.2104 31.0646" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M61.2585 17.6479H69.5961C69.3421 15.4472 67.7762 13.7119 65.4484 13.7119C63.0784 13.7119 61.5548 15.4472 61.2585 17.6479ZM69.2152 24.2079H76.7486C75.9444 26.578 74.2939 28.2709 72.2624 29.4136C70.2732 30.514 67.8608 31.0642 65.4908 31.0642C59.227 31.0642 53.6405 27.5091 53.6405 20.6105C53.6405 13.2887 58.6345 9.47969 65.5754 9.47969C74.5478 9.47969 77.595 16.082 77.1718 21.8802H61.2585C61.5125 24.8851 62.8668 26.6626 65.5754 26.6626C67.1837 26.6626 68.7073 25.6892 69.2152 24.2079Z" fill="currentColor"/>
+<path d="M37.286 30.2185H29.1601V0.000233695H37.2437V13.4588C38.5134 10.4539 41.2643 9.48048 44.1846 9.48048C47.5281 9.48048 51.2101 11.7659 51.3794 16.5907V30.2185H43.2535V18.3259C43.2535 16.2521 42.3647 15.321 40.5448 15.321C38.6403 15.321 37.286 17.0139 37.286 18.8761V30.2185Z" fill="currentColor"/>
+<path d="M17.8178 30.2185H9.18399V6.5179H0V0.000232373H27.0018V6.5179H17.8178V30.2185Z" fill="currentColor"/>
+</g>
+</svg></span><span class="w w-car"><svg width="164.614" height="39.868" viewBox="0 0 164.614 39.868" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M164.614 31.1484H156.488V0.930086H164.614V31.1484Z" fill="currentColor"/>
+<path d="M153.973 21.2018C153.973 27.2539 149.825 31.994 141.403 31.994C132.981 31.994 128.833 27.2539 128.833 21.2018C128.833 15.1497 132.981 10.4095 141.403 10.4095C149.825 10.4095 153.973 15.1497 153.973 21.2018ZM137.382 21.2018C137.382 25.3071 138.821 27.3385 141.403 27.3385C143.984 27.3385 145.423 25.3071 145.423 21.2018C145.423 17.0965 143.984 15.065 141.403 15.065C138.821 15.065 137.382 17.0965 137.382 21.2018Z" fill="currentColor"/>
+<path d="M127.798 21.2018C127.798 27.2539 123.651 31.994 115.228 31.994C106.806 31.994 102.659 27.2539 102.659 21.2018C102.659 15.1497 106.806 10.4095 115.228 10.4095C123.651 10.4095 127.798 15.1497 127.798 21.2018ZM111.208 21.2018C111.208 25.3071 112.647 27.3385 115.228 27.3385C117.81 27.3385 119.249 25.3071 119.249 21.2018C119.249 17.0965 117.81 15.065 115.228 15.065C112.647 15.065 111.208 17.0965 111.208 21.2018Z" fill="currentColor"/>
+<path d="M85.3494 29.624V39.866H77.2235V11.256H84.7992V13.6261H84.8838C86.1535 11.5522 88.7352 10.4095 91.7824 10.4095C96.3955 10.4095 101.559 14.3879 101.559 20.9479C101.559 25.6457 99.4004 31.8671 91.994 31.994C89.5393 31.994 87.1269 31.4862 85.3494 29.624ZM85.3494 21.2018C85.3494 24.8838 86.9576 26.6614 89.2007 26.6614C91.4438 26.6614 93.0097 24.8838 93.0097 21.2018C93.0097 17.5197 91.4438 15.7422 89.2007 15.7422C86.9576 15.7422 85.3494 17.5197 85.3494 21.2018Z" fill="currentColor"/>
+<path d="M67.2395 31.1476H59.1136V11.256H66.9433V14.5571H67.0279C68.6785 11.4253 70.3714 10.4095 75.5771 10.4095V18.2815C74.6037 17.9006 73.6302 17.7313 72.6145 17.7313C68.7632 17.7313 67.2395 19.6358 67.2395 23.2756V31.1476Z" fill="currentColor"/>
+<path d="M47.1225 24.9262L47.3764 20.7786C45.6412 22.5984 40.6895 21.9213 40.6895 25.2647C40.6895 26.8307 42.0438 27.7618 43.3981 27.7618C45.4296 27.7618 47.0378 26.3651 47.1225 24.9262ZM41.282 16.9272H33.4946C34.3411 11.6369 38.9542 10.4095 43.7367 10.4095C52.4551 10.4095 54.8675 13.6684 54.8675 18.7471V25.9419C54.8675 28.1427 55.1638 29.9625 56.2641 31.1476H48.0536C47.6304 30.4704 47.5457 29.5393 47.4611 28.3543H47.3764C45.6835 31.0629 42.2977 31.994 40.3932 31.994C37.7269 31.994 32.7328 30.9783 32.7328 25.7726C32.7328 21.3288 35.3568 19.2126 42.1284 19.2126C45.8528 19.2126 47.4187 18.1969 47.4187 16.8426C47.4187 14.9804 46.0221 14.3879 44.4138 14.3879C42.7209 14.3879 41.3666 15.065 41.282 16.9272Z" fill="currentColor"/>
+<path d="M31.6149 10.8346H22.7695C22.3886 7.87199 20.2302 5.84051 16.5904 5.84051C12.4851 5.84051 9.48025 9.35328 9.48025 16.0402C9.48025 22.7272 12.4851 26.24 16.5904 26.24C20.5264 26.24 22.4733 23.8699 22.8542 20.3571H31.8265C30.5569 29.0332 24.2085 32.0805 17.2253 32.0805C7.36412 32.0805 0 26.6632 0 16.0402C0 5.41728 7.36412 0 17.2253 0C24.6317 0 30.8531 3.68206 31.6149 10.8346Z" fill="currentColor"/>
+</g>
+</svg></span><span class="w w-grp"><svg width="130.048" height="39.868" viewBox="0 0 130.048 39.868" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M113.838 29.624V39.866H105.712V11.256H113.288V13.6261H113.373C114.642 11.5522 117.224 10.4095 120.271 10.4095C124.885 10.4095 130.048 14.3879 130.048 20.9479C130.048 25.6457 127.889 31.8671 120.483 31.994C118.028 31.994 115.616 31.4862 113.838 29.624ZM113.838 21.2018C113.838 24.8838 115.447 26.6614 117.69 26.6614C119.933 26.6614 121.499 24.8838 121.499 21.2018C121.499 17.5197 119.933 15.7422 117.69 15.7422C115.447 15.7422 113.838 17.5197 113.838 21.2018Z" fill="currentColor"/>
+<path d="M93.7584 11.257H101.884V31.1486H93.8854V27.7628H93.8008C92.6157 31.0639 89.7801 31.995 86.8599 31.995C83.5164 31.995 79.8343 29.7096 79.665 24.8848V11.257H87.7909V23.1496C87.7909 25.2234 88.6797 26.1545 90.4996 26.1545C92.4041 26.1545 93.7584 24.4616 93.7584 22.5994V11.257Z" fill="currentColor"/>
+<path d="M76.9802 21.2018C76.9802 27.2539 72.8326 31.994 64.4104 31.994C55.9882 31.994 51.8406 27.2539 51.8406 21.2018C51.8406 15.1497 55.9882 10.4095 64.4104 10.4095C72.8326 10.4095 76.9802 15.1497 76.9802 21.2018ZM60.3898 21.2018C60.3898 25.3071 61.8287 27.3385 64.4104 27.3385C66.9921 27.3385 68.4311 25.3071 68.4311 21.2018C68.4311 17.0965 66.9921 15.065 64.4104 15.065C61.8287 15.065 60.3898 17.0965 60.3898 21.2018Z" fill="currentColor"/>
+<path d="M43.3805 31.1476H35.2545V11.256H43.0842V14.5571H43.1688C44.8194 11.4253 46.5123 10.4095 51.718 10.4095V18.2815C50.7446 17.9006 49.7712 17.7313 48.7554 17.7313C44.9041 17.7313 43.3805 19.6358 43.3805 23.2756V31.1476Z" fill="currentColor"/>
+<path d="M31.488 16.8867V31.1494H24.928L24.4625 27.8482C22.1771 31.0647 17.9871 32.0805 14.2627 32.0805C5.62895 32.0805 6.46299e-05 25.2665 6.46299e-05 16.929C6.46299e-05 7.78734 5.67128 0 16.4212 0C23.3621 0 30.1337 1.90451 31.615 10.623H23.1928C22.3463 7.3218 20.6111 5.58657 17.0984 5.58657C12.1889 5.58657 9.48031 8.6338 9.48031 16.2942C9.48031 23.9545 12.6122 26.7478 16.1673 26.7478C19.5107 26.7478 21.8808 24.8856 22.6849 21.5422H17.6909V16.8867H31.488Z" fill="currentColor"/>
+</g>
+</svg></span>
+</template>
+
+<div class="head-bg"></div>
+<div class="curtain" id="curtain"></div>
+
+<a class="logo-wrap" id="logoWrap" href="#" aria-label="The Carpool Group — home"><span class="logo" id="logo"></span></a>
+
+<nav class="nav ui" id="nav">
+  <div class="nav-row">
+    <a href="#projects" class="on" id="toProjects">Projects,</a>
+    <a href="#" data-noop>Information,</a>
+    <a href="#" data-noop>Clients + Collaborators</a>
+  </div>
+  <div class="nav-row filters" id="filters">
+    <a href="#" class="on" data-f="all">All,</a>
+    <a href="#" data-f="Runway Integration">Runway Integration,</a>
+    <a href="#" data-f="Product Innovation">Product Innovation,</a>
+    <a href="#" data-f="Editorial Campaign">Editorial Campaign,</a>
+    <a href="#" data-f="Social Content">Social Content,</a>
+    <a href="#" data-f="Event">Event</a>
+  </div>
+</nav>
+<a class="contact ui" href="#" data-noop>Get In Touch</a>
+
+<section class="hero" id="hero" aria-label="Featured projects">
+  <div id="slides"></div>
+  <div class="hero-title ui">
+    <div class="ht-left swap" id="htLeft"></div>
+    <div class="ht-right swap" id="htRight"></div>
+  </div>
+  <div class="dots ui" id="dots"></div>
+</section>
+
+<main class="plp" id="plp">
+  <div class="grid" id="grid"></div>
+
+  <section class="addl">
+    <h2>Additional Projects</h2>
+    <table class="tbl">
+      <thead><tr><th>Partnership</th><th>Designer</th><th>Season</th><th>Project Type</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <span class="logo" id="footLogo"></span>
+    <p class="blurb">The Carpool Group strategically connects visionary, Vogue-recognized emerging designers with established brands seeking culturally relevant, long-term partnerships.</p>
+    <div class="legal"><span>© 2026 The Carpool Group</span><a href="#" data-noop>Privacy Policy</a><a href="#" data-noop>Terms of Use</a><a href="#" data-noop>Site By Human</a></div>
+    <div class="links"><a href="#" data-noop>Project Enquiries</a><br><a href="#" data-noop>Instagram</a></div>
+    <div class="links2"><a href="#" data-noop>info@thecarpoolgroup.com</a><br><a href="#" data-noop>@thecarpoolgroup</a></div>
+    <img class="car" src="assets/img/car.svg" alt="">
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const body = document.body;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ---------- Data ---------- */
+  const SLIDES = [
+    {a:'JanSport', b:'Gabe Gordon', s:'FW26 Runway', img:'hero-jansport.jpg'},
+    {a:'Nothing Technology', b:'Jane Wade', s:'SS26 Runway', img:'02-nothing.jpg'},
+    {a:'Nike', b:'Jane/Wade', s:'FW25 Runway', img:'05-nike.jpg'},
+    {a:'Method', b:'Batsheva', s:'FW25 Social Campaign', img:'06-method.jpg'},
+    {a:'Docusign', b:'Jane/Wade', s:'SS24 Runway', img:'16-docusign.jpg'},
+  ];
+  const PROJECTS = [
+    ['Jansport','Gabe Gordon','FW26 Runway','01-jansport.jpg'],
+    ['Nothing Technology','Jane/Wade','SS26 Runway','02-nothing.jpg'],
+    ['Tinder','Ian Charms','SS26 Capsule Collection','03-tinder.jpg','50% 38%'],
+    ['Sorel','Jane/Wade','FW25 Capsule Collection','04-sorel.jpg','50% 72%'],
+    ['Nike','Jane/Wade','FW25 Runway','05-nike.jpg'],
+    ['Method','Batsheva','FW25 Social Campaign','06-method.jpg'],
+    ['Bandolier','Kate Barton','SS25 Runway','07-bandolier.jpg'],
+    ['Catbird Jewelry','Gauntlett Cheng','SS25 Runway','08-catbird.jpg','50% 30%'],
+    ['Adidas','Gabe Gordon','SS25 Runway','09-adidas.jpg','50% 35%'],
+    ['Voss','Le PÈRE','SS25 Event','10-voss.jpg','50% 40%'],
+    ['Lorem Ipsum','Aknvas','FW24 Runway','11-aknvas.jpg','50% 45%'],
+    ['Lorem Ipsum','Puppets','FW24 Runway','12-puppets.jpg','50% 55%'],
+    ['Traditional Medicinals','Zoe Gustavia Anna Whalen','FW24 Runway','13-traditional-medicinals.jpg','50% 55%'],
+    ['Cann','Ian Charms','FW24 Capsule Collection','14-cann.jpg','50% 55%'],
+    ['Lime','LL, LLC','SS24 Capsule Collection','15-lime.jpg','50% 40%'],
+    ['Docusign','Jane/Wade','SS24 Runway','16-docusign.jpg'],
+  ].map(([a,b,s,img,pos],i)=>({n:i+1,a,b,s,img,pos}));
+  // Placeholder mapping from project subtitle to filter category (prototype only)
+  const cats = s => /Runway/.test(s) ? ['Runway Integration'] :
+                    /Capsule/.test(s) ? ['Product Innovation'] :
+                    /Social/.test(s) ? ['Social Content','Editorial Campaign'] :
+                    /Event/.test(s) ? ['Event'] : [];
+  const ADDL = [['JanSport','Gabe Gordon','FW26','Runway'],['Nothing Technology','Jane/Wade','SS26','Runway'],
+    ...Array(9).fill(['Lorem Ipsum','Lorem Ipsum','SS24','Runway'])];
+
+  /* ---------- Logo ---------- */
+  const tpl = $('#logo-tpl');
+  const logo = $('#logo'), footLogo = $('#footLogo');
+  logo.append(tpl.content.cloneNode(true));
+  footLogo.append(tpl.content.cloneNode(true));
+
+  /* ---------- Slideshow ---------- */
+  const slidesEl = $('#slides'), dotsEl = $('#dots');
+  const htL = $('#htLeft'), htR = $('#htRight');
+  SLIDES.forEach((s,i) => {
+    slidesEl.insertAdjacentHTML('beforeend', `<div class="slide"><img src="assets/img/${s.img}" alt="${s.a} x ${s.b}"></div>`);
+    dotsEl.insertAdjacentHTML('beforeend', `<button class="dot" aria-label="Slide ${i+1}"><svg viewBox="0 0 32 32"><circle class="track" cx="16" cy="16" r="15"/><circle class="prog" cx="16" cy="16" r="15"/></svg><span>0${i+1}</span></button>`);
+  });
+  const slideEls = [...slidesEl.children], dotEls = [...dotsEl.children];
+  const leftHTML = s => `<span>${s.a}</span><span>x</span><span>${s.b}</span>`;
+  let cur = -1, timer = null;
+
+  function swap(el, html){
+    if (el.innerHTML === '') { el.innerHTML = html; return; }
+    el.classList.add('out');
+    setTimeout(() => {
+      el.innerHTML = html;
+      el.classList.remove('out'); el.classList.add('pre');
+      void el.offsetWidth;
+      el.classList.remove('pre');
+    }, 380);
+  }
+  function show(i){
+    i = (i + SLIDES.length) % SLIDES.length;
+    if (i === cur) return;
+    cur = i;
+    slideEls.forEach((el,k) => el.classList.toggle('on', k === i));
+    dotEls.forEach((el,k) => {
+      el.classList.remove('on');
+      if (k === i) { void el.offsetWidth; el.classList.add('on'); }
+    });
+    swap(htL, leftHTML(SLIDES[i]));
+    setTimeout(() => swap(htR, SLIDES[i].s), 60);
+  }
+  const SLIDE_MS = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--slide'));
+  function play(){ stop(); timer = setInterval(() => show(cur + 1), SLIDE_MS); }
+  function stop(){ clearInterval(timer); timer = null; }
+  dotEls.forEach((d,k) => d.addEventListener('click', () => { show(k); play(); }));
+
+  /* ---------- Intro ---------- */
+  let introRun = 0;
+  async function intro(){
+    const run = ++introRun;
+    stop();
+    body.classList.add('intro');
+    body.classList.remove('projects','plp-in','logo-open');
+    logo.classList.remove('mono');
+    $('#curtain').classList.remove('gone');
+    cur = -1; htL.innerHTML = ''; htR.innerHTML = '';
+    slideEls.forEach(el => el.classList.remove('on'));
+    dotEls.forEach(el => el.classList.remove('on'));
+    show(0);
+    await wait(1300); if (run !== introRun) return;
+    logo.classList.add('mono');                         // 2. collapse to monogram
+    await wait(850); if (run !== introRun) return;
+    $('#curtain').classList.add('gone');                // red lifts to reveal slideshow
+    await wait(550); if (run !== introRun) return;
+    body.classList.remove('intro');
+    // restart the first ring so it lines up with the auto-advance timer
+    dotEls[0].classList.remove('on'); void dotEls[0].offsetWidth; dotEls[0].classList.add('on');
+    play();                                              // 3. auto-advance
+  }
+
+  /* ---------- Grid ---------- */
+  const grid = $('#grid'), plp = $('#plp');
+  let filter = 'all';
+  function buildGrid(){
+    const list = PROJECTS.filter(p => filter === 'all' || cats(p.s).includes(filter));
+    let html = '';
+    for (let r = 0; r < list.length; r += 4) {
+      html += '<div class="row">' + list.slice(r, r+4).map((p,k) => `
+        <article class="card" style="--i:${r+k}">
+          <div class="ph"><img src="assets/img/${p.img}" alt="" loading="lazy" ${p.pos ? `style="object-position:${p.pos}"` : ''}></div>
+          <div class="cap">
+            <span class="num">(${String(p.n).padStart(2,'0')})</span>
+            <p class="t"><span>${p.a}</span><span>x</span><span>${p.b}</span></p>
+            <p class="s">${p.s}</p>
+          </div>
+        </article>`).join('') + '</div>';
+    }
+    grid.innerHTML = html;
+  }
+  buildGrid();
+  $('#tbl').innerHTML = ADDL.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="serif">${r[2]}</td><td class="serif">${r[3]}</td></tr>`).join('');
+
+  // 7. Hover a card: it expands, siblings in the row shrink
+  let hoverT;
+  grid.addEventListener('pointerover', e => {
+    const card = e.target.closest('.card'); if (!card) return;
+    const row = card.parentElement;
+    clearTimeout(hoverT);
+    hoverT = setTimeout(() => {
+      row.dataset.active = '';
+      row.querySelectorAll('.card').forEach(c => c.classList.toggle('is-active', c === card));
+    }, 50);
+  });
+  grid.addEventListener('pointerout', e => {
+    const row = e.target.closest('.row');
+    if (!row || row.contains(e.relatedTarget)) return;
+    clearTimeout(hoverT);
+    delete row.dataset.active;
+    row.querySelectorAll('.card').forEach(c => c.classList.remove('is-active'));
+  });
+
+  // Filters
+  document.querySelectorAll('#filters a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (a.dataset.f === filter) return;
+    filter = a.dataset.f;
+    document.querySelectorAll('#filters a').forEach(x => x.classList.toggle('on', x === a));
+    grid.classList.add('fading');
+    setTimeout(() => {
+      buildGrid();
+      plp.classList.remove('in'); void plp.offsetWidth;
+      grid.classList.remove('fading');
+      requestAnimationFrame(() => plp.classList.add('in'));
+    }, 350);
+  }));
+
+  /* ---------- 5. Page transition: Home -> Projects ---------- */
+  let navT = [];
+  const clearNav = () => { navT.forEach(clearTimeout); navT = []; };
+  function goProjects(){
+    if (body.classList.contains('projects') || body.classList.contains('intro')) return;
+    clearNav(); stop(); body.classList.add('paused');
+    scrollTo(0,0);
+    plp.classList.remove('in');
+    body.classList.add('projects');                     // white, monogram slides up, nav goes dark
+    navT.push(setTimeout(() => body.classList.add('plp-in'), 650));
+    navT.push(setTimeout(() => plp.classList.add('in'), 850));
+  }
+  let leaving = false;
+  function goHome(){
+    if (!body.classList.contains('projects') || leaving) return;
+    leaving = true;
+    clearNav();
+    // Step 1: close the logo back to the monogram (nav slides back), fade the listing out
+    logo.classList.add('mono');
+    body.classList.remove('logo-open','plp-in');
+    plp.classList.add('leaving');
+    // Step 2: once the monogram has closed, drop it to center and bring the slideshow back
+    navT.push(setTimeout(() => {
+      scrollTo({top:0});
+      plp.classList.remove('in','leaving');
+      body.classList.remove('projects','paused','scrolled');
+      const i = cur; cur = -1; show(i); play();
+    }, 800));
+    navT.push(setTimeout(() => { leaving = false; }, 1900));
+  }
+  $('#toProjects').addEventListener('click', e => { e.preventDefault(); goProjects(); });
+  $('#logoWrap').addEventListener('click', e => { e.preventDefault(); goHome(); });
+
+  /* ---------- 6. Hover monogram -> full logo (on Projects) ---------- */
+  const logoWrap = $('#logoWrap');
+  logoWrap.addEventListener('pointerenter', () => {
+    if (!body.classList.contains('projects') || leaving) return;
+    logo.classList.remove('mono'); body.classList.add('logo-open');
+  });
+  logoWrap.addEventListener('pointerleave', () => {
+    if (!body.classList.contains('projects') || leaving) return;
+    logo.classList.add('mono'); body.classList.remove('logo-open');
+  });
+
+  addEventListener('scroll', () => body.classList.toggle('scrolled', scrollY > 20), {passive:true});
+  document.querySelectorAll('[data-noop]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else if (!body.classList.contains('projects') && !body.classList.contains('intro')) { const i = cur; cur = -1; show(i); play(); }
+  });
+
+  // Preload slide images, then start
+  Promise.all(SLIDES.map(s => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = 'assets/img/' + s.img; })))
+    .then(() => document.fonts.ready).then(intro);
+})();
+</script>
+</body>
+</html>
