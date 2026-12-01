@@ -431,6 +431,9 @@ body.projects .plp{display:block}
       el.classList.remove('pre');
     }, 380);
   }
+  // Slide the current title in from the right, same motion as slide changes
+  function enter(el){ el.classList.add('pre'); void el.offsetWidth; el.classList.remove('pre'); }
+  function enterTitle(){ enter(htL); setTimeout(() => enter(htR), 60); }
   function show(i){
     i = (i + SLIDES.length) % SLIDES.length;
     if (i === cur) return;
@@ -463,7 +466,7 @@ body.projects .plp{display:block}
     show(0);
     await wait(1300); if (run !== introRun) return;
     if (isMobile()) {                                   // mobile: logo stays full and rises to the top as the red fades
-      $('#curtain').classList.add('gone'); body.classList.remove('intro');
+      $('#curtain').classList.add('gone'); body.classList.remove('intro'); enterTitle();
       dotEls[0].classList.remove('on'); void dotEls[0].offsetWidth; dotEls[0].classList.add('on');
       play(); return;
     }
@@ -471,7 +474,7 @@ body.projects .plp{display:block}
     await wait(850); if (run !== introRun) return;
     $('#curtain').classList.add('gone');                // red lifts to reveal slideshow
     await wait(550); if (run !== introRun) return;
-    body.classList.remove('intro');
+    body.classList.remove('intro'); enterTitle();
     // restart the first ring so it lines up with the auto-advance timer
     dotEls[0].classList.remove('on'); void dotEls[0].offsetWidth; dotEls[0].classList.add('on');
     play();                                              // 3. auto-advance
