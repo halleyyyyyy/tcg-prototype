@@ -37,13 +37,19 @@ img{display:block}
 
 /* ---------- Logo (real wordmark, cropped to monogram) ---------- */
 .logo{--s:1;display:flex;align-items:flex-start;height:calc(var(--s)*32px);cursor:pointer}
-.logo .w{flex:none;overflow:hidden;height:calc(var(--s)*40px);width:calc(var(--s)*var(--fw)*1px);transition:width .85s var(--ease),margin .85s var(--ease)}
+.logo .w{flex:none;overflow:visible;height:calc(var(--s)*40px);width:calc(var(--s)*var(--fw)*1px);transition:width .85s var(--ease),margin .85s var(--ease)}
 .logo .w svg{display:block;width:calc(var(--s)*var(--fw)*1px);height:auto}
 .logo .w-the{--fw:77.2104;--mw:27;margin-right:calc(var(--s)*15.06px)}
 .logo .w-car{--fw:164.614;--mw:33;margin-right:calc(var(--s)*15.06px)}
 .logo .w-grp{--fw:130.048;--mw:32}
 .logo.mono .w{width:calc(var(--s)*var(--mw)*1px)}
 .logo.mono .w-the,.logo.mono .w-car{margin-right:calc(var(--s)*.5px)}
+/* Letters after each capital fade instead of being masked.
+   Expanding: space opens first, then letters fade in left to right.
+   Collapsing: letters fade out right to left, then the capitals close up. */
+.logo .r{opacity:1;transition:opacity .4s ease calc(.22s + var(--k)*28ms)}
+.logo.mono .r{opacity:0;pointer-events:none;transition:opacity .22s ease calc(var(--kr)*18ms)}
+.logo.mono .w{transition:width .85s var(--ease) .16s,margin .85s var(--ease) .16s}
 
 /* ---------- Header ---------- */
 .head-bg{position:fixed;inset:0 0 auto 0;height:80px;background:#fff;z-index:45;opacity:0;pointer-events:none;transition:opacity .5s}
@@ -409,6 +415,16 @@ body.projects .plp{display:block}
   const logo = $('#logo'), footLogo = $('#footLogo');
   logo.append(tpl.content.cloneNode(true));
   footLogo.append(tpl.content.cloneNode(true));
+  // Tag every letter except T, C, G so they can fade; number them left to right for the stagger
+  {
+    const rest = [];
+    logo.querySelectorAll(".w").forEach(w => {
+      const paths = [...w.querySelectorAll("path")];
+      const cap = paths.reduce((a, p) => p.getBBox().x < a.getBBox().x ? p : a);
+      paths.filter(p => p !== cap).sort((a, b) => a.getBBox().x - b.getBBox().x).forEach(p => rest.push(p));
+    });
+    rest.forEach((p, k) => { p.classList.add("r"); p.style.setProperty("--k", k); p.style.setProperty("--kr", rest.length - 1 - k); });
+  }
 
   /* ---------- Slideshow ---------- */
   const slidesEl = $('#slides'), dotsEl = $('#dots');
