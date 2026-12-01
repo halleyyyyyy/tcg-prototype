@@ -452,6 +452,7 @@ body.projects .plp{display:block}
   dotEls.forEach((d,k) => d.addEventListener('click', () => { show(k); play(); }));
 
   /* ---------- Intro ---------- */
+  const FADE_FIRST = new URLSearchParams(location.search).get('v') === '2';
   let introRun = 0;
   async function intro(){
     const run = ++introRun;
@@ -465,15 +466,18 @@ body.projects .plp{display:block}
     dotEls.forEach(el => el.classList.remove('on'));
     show(0);
     await wait(1300); if (run !== introRun) return;
-    if (isMobile()) {                                   // mobile: logo stays full and rises to the top as the red fades
-      $('#curtain').classList.add('gone'); body.classList.remove('intro'); enterTitle();
-      dotEls[0].classList.remove('on'); void dotEls[0].offsetWidth; dotEls[0].classList.add('on');
-      play(); return;
+    if (FADE_FIRST) {                                   // ?v=2: red fades to the image first, then the logo moves
+      $('#curtain').classList.add('gone');
+      await wait(700); if (run !== introRun) return;
+      if (!isMobile()) { logo.classList.add('mono'); await wait(850); if (run !== introRun) return; }
+    } else if (isMobile()) {                            // mobile: logo stays full and rises to the top as the red fades
+      $('#curtain').classList.add('gone');
+    } else {
+      logo.classList.add('mono');                       // 2. collapse to monogram
+      await wait(850); if (run !== introRun) return;
+      $('#curtain').classList.add('gone');              // red lifts to reveal slideshow
+      await wait(550); if (run !== introRun) return;
     }
-    logo.classList.add('mono');                         // 2. collapse to monogram
-    await wait(850); if (run !== introRun) return;
-    $('#curtain').classList.add('gone');                // red lifts to reveal slideshow
-    await wait(550); if (run !== introRun) return;
     body.classList.remove('intro'); enterTitle();
     // restart the first ring so it lines up with the auto-advance timer
     dotEls[0].classList.remove('on'); void dotEls[0].offsetWidth; dotEls[0].classList.add('on');
