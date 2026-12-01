@@ -125,18 +125,21 @@ body.projects .plp{display:block}
 
 .addl{padding:44px 24px 96px;opacity:0;transform:translateY(20px);transition:opacity .8s ease .5s,transform 1s var(--ease) .5s}
 .plp.in .addl{opacity:1;transform:none}
-.addl h2{font-weight:800;font-size:40px;line-height:44px;letter-spacing:-.2px}
+.addl h2{font-weight:700;font-size:40px;line-height:44px;letter-spacing:-.2px}
 .tbl{margin-top:48px;width:100%;border-collapse:collapse}
 .tbl th,.tbl td{text-align:left;width:23.3333vw}
 .tbl th:first-child,.tbl td:first-child{padding-left:24px;width:23.3333vw}
 .tbl th{font-size:14px;line-height:14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.tbl td{font-size:18px;line-height:18px;height:52px;border-bottom:2px solid var(--ink);transition:background-color .18s ease,color .18s ease,box-shadow .18s ease}
-/* Hover: the row fills red edge to edge, text goes white, and its photo follows the cursor */
+.tbl td{position:relative;font-size:18px;line-height:18px;height:52px;border-bottom:2px solid var(--ink);transition:color .2s ease}
+.tbl td>span{position:relative;z-index:1}
+/* Hover: red wipes down over the row (covering both strokes, full bleed), text goes white,
+   and the photo follows the cursor. Leaving, the red carries on down and out. */
+.tbl tbody td:first-child::before{content:"";position:absolute;z-index:0;left:-24px;width:var(--bleed,100vw);top:var(--ft,-2px);bottom:var(--fb,-2px);background:var(--red);
+  transform:scaleY(0);transform-origin:bottom;transition:transform .32s var(--ease)}
 @media (hover:hover){
   .tbl tbody tr{cursor:pointer}
-  .tbl tbody tr:hover td{background:var(--red);color:#fff}
-  .tbl tbody tr:hover td:first-child{box-shadow:-24px 0 0 var(--red)}
-  .tbl tbody tr:hover td:last-child{box-shadow:24px 0 0 var(--red)}
+  .tbl tbody tr:hover td{color:#fff}
+  .tbl tbody tr:hover td:first-child::before{transform:scaleY(1);transform-origin:top}
 }
 .peek{position:fixed;left:0;top:0;width:240px;height:160px;object-fit:cover;z-index:40;pointer-events:none;opacity:0;scale:.96;transition:opacity .2s ease,scale .25s var(--ease)}
 .peek.on{opacity:1;scale:1}
@@ -522,12 +525,16 @@ body.projects .plp{display:block}
   buildGrid();
   // Prototype only: give each additional project a photo to preview on hover
   const PEEK = ['01-jansport.jpg','02-nothing.jpg', ...PROJECTS.slice(2).map(p => p.img)];
-  $('#tbl').innerHTML = ADDL.map((r,i) => `<tr data-img="assets/img/${PEEK[i % PEEK.length]}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  $('#tbl').innerHTML = ADDL.map((r,i) => `<tr data-img="assets/img/${PEEK[i % PEEK.length]}"><td><span>${r[0]}</span></td><td><span>${r[1]}</span></td><td><span>${r[2]}</span></td><td><span>${r[3]}</span></td></tr>`).join('');
   // Photo that follows the cursor over the Additional Projects rows (desktop hover only)
   {
     const peek = document.createElement('img'); peek.className = 'peek'; peek.alt = '';
     document.body.append(peek);
-    const tb = $('#tbl'), canHover = matchMedia('(hover:hover)');
+    const tb = $('#tbl'), tblEl = tb.closest('table');
+    // red fill spans the whole page width
+    const bleed = () => tblEl.style.setProperty('--bleed', (tblEl.offsetWidth + 48) + 'px');
+    addEventListener('resize', bleed); tb.addEventListener('pointerenter', bleed);   // table is hidden at load, so measure on use
+    const canHover = matchMedia('(hover:hover)');
     let x = 0, y = 0, px = 0, py = 0, raf = 0, shown = false;
     const OX = 28, OY = -56;                          // photo sits up and to the right of the pointer
     const tick = () => {
