@@ -53,14 +53,13 @@ body.projects .logo-wrap{transform:translateY(0);color:var(--ink)}
 .nav{position:fixed;left:var(--navx);top:24px;z-index:50;color:#fff;transition:transform .8s var(--ease),color .7s ease,opacity .6s}
 .nav-row{display:flex;gap:4px;white-space:nowrap}
 .nav-row a{transition:opacity .25s ease,color .5s ease}
-.nav-row:hover a{opacity:.45}
-.nav-row a:hover{opacity:1}
+@media (hover:hover){.nav-row:hover a{opacity:.45}.nav-row a:hover{opacity:1}}
 .nav-row a.on{color:var(--red)}
 body:not(.projects) .nav-row a.on{color:inherit}
 .filters{margin-top:10px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .5s ease,transform .5s var(--ease)}
 body.projects.plp-in .filters{opacity:1;transform:none;pointer-events:auto}
 .contact{position:fixed;right:24px;top:24px;z-index:50;color:#fff;transition:color .7s ease,opacity .6s}
-.contact:hover{opacity:.45}
+@media (hover:hover){.contact:hover{opacity:.45}}
 body.projects .nav,body.projects .contact{color:var(--ink)}
 body.logo-open .nav{transform:translateX(calc(var(--navx-open) - var(--navx)))}
 body.projects .nav{transition:transform .85s var(--ease),color .7s ease,opacity .6s}
@@ -89,7 +88,8 @@ body.projects .hero{opacity:0;pointer-events:none}
 .dot circle{fill:none;stroke-width:2}
 .dot .track{stroke:rgba(255,255,255,.35)}
 .dot .prog{stroke:#fff;stroke-dasharray:94.25;stroke-dashoffset:94.25;transform:rotate(-90deg);transform-origin:16px 16px}
-.dot.on span,.dot:hover span{opacity:1}
+.dot.on span{opacity:1}
+@media (hover:hover){.dot:hover span{opacity:1}}
 .dot.on .prog{animation:ring var(--slide) linear forwards}
 body.paused .dot.on .prog{animation-play-state:paused}
 @keyframes ring{to{stroke-dashoffset:0}}
@@ -126,8 +126,7 @@ body.projects .plp{display:block}
 .tbl th{font-size:14px;line-height:14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
 .tbl td{font-size:18px;line-height:18px;height:52px;border-bottom:2px solid var(--ink);transition:opacity .25s}
 .tbl td.serif{font-family:Life,Georgia,serif;font-weight:400}
-.tbl tbody:hover tr td{opacity:.4}
-.tbl tbody tr:hover td{opacity:1}
+@media (hover:hover){.tbl tbody:hover tr td{opacity:.4}.tbl tbody tr:hover td{opacity:1}}
 
 .foot{background:var(--red);color:#fff;position:relative;height:175px;padding:24px}
 .foot .logo{--s:1.738;cursor:default}
@@ -136,7 +135,114 @@ body.projects .plp{display:block}
 .foot .links{position:absolute;left:61.6667vw;bottom:22px;font-family:Life,Georgia,serif;font-weight:400;line-height:19px}
 .foot .links2{position:absolute;left:73.3333vw;bottom:22px;line-height:19px}
 .foot .car{position:absolute;right:24px;top:50%;width:84px;height:127px;transform:translateY(-50%)}
-.foot a:hover{opacity:.6}
+@media (hover:hover){.foot a:hover{opacity:.6}}
+
+/* ---------- Mobile-only pieces (hidden on desktop) ---------- */
+.burger,.menu,.mhead,.mlist{display:none}
+
+/* ---------- Mobile (≤767px) ---------- */
+@media (max-width:767px){
+  body{font-size:12px;line-height:12px}
+  .nav,.contact{display:none}
+  body.menu-open{overflow:hidden}
+
+  /* Logo stays full: no monogram collapse on mobile */
+  .logo-wrap .logo{--s:.5625}                 /* 226px wide, 18px tall */
+  .logo-wrap{transform:none;transition:transform .9s var(--ease-io),color .5s ease}
+  body.intro .logo-wrap{transform:translateY(calc(50vh - 33px))}
+  body.menu-open .logo-wrap{color:#fff}
+  .head-bg{height:64px}
+
+  /* Hamburger / close */
+  .burger{display:block;position:fixed;right:24px;top:24px;z-index:61;width:24px;height:18px;color:#fff;transition:color .5s ease,opacity .8s ease}
+  body.projects .burger{color:var(--ink)}
+  body.menu-open .burger{color:#fff}
+  .burger i{position:absolute;left:0;width:24px;height:2px;background:currentColor;transition:transform .4s var(--ease),opacity .2s ease,top .4s var(--ease)}
+  .burger i:nth-child(1){top:1px}
+  .burger i:nth-child(2){top:9px}
+  .burger i:nth-child(3){top:17px}
+  body.menu-open .burger i:nth-child(1){top:8px;transform:rotate(37deg) scaleX(1.25)}
+  body.menu-open .burger i:nth-child(2){opacity:0}
+  body.menu-open .burger i:nth-child(3){top:8px;transform:rotate(-37deg) scaleX(1.25)}
+
+  /* Open menu */
+  .menu{display:block;position:fixed;inset:0;z-index:58;background:var(--red);color:#fff;opacity:0;pointer-events:none;transition:opacity .4s ease}
+  body.menu-open .menu{opacity:1;pointer-events:auto}
+  .menu-links{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);font-size:40px;line-height:44px;letter-spacing:-.8px}
+  .menu-links a{display:block}
+  .menu-links a,.menu-foot{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s var(--ease)}
+  body.menu-open .menu-links a,body.menu-open .menu-foot{opacity:1;transform:none}
+  body.menu-open .menu-links a:nth-child(2){transition-delay:.05s}
+  body.menu-open .menu-links a:nth-child(3){transition-delay:.1s}
+  body.menu-open .menu-foot{transition-delay:.15s}
+  .menu-foot{position:absolute;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;line-height:15px;letter-spacing:-.12px}
+  .menu-foot .serif{font-family:Life,Georgia,serif;font-weight:400}
+  .menu-foot svg{width:18px;height:12px}
+
+  /* Hero */
+  .hero-title{left:24px;right:24px;top:calc(50% - 49px);flex-direction:column;gap:24px;font-size:24px;line-height:26px;letter-spacing:-.72px}
+  .ht-left{flex-wrap:wrap;column-gap:8px;row-gap:4px;white-space:normal}
+  .ht-left span:first-child{flex-basis:100%}
+  .ht-right{align-self:flex-end;text-align:right}
+  .dots{left:24px}
+
+  /* Project listing header */
+  .plp{padding-top:0}
+  .mhead{display:flex;justify-content:space-between;align-items:flex-start;padding:72px 24px 0;opacity:0;transform:translateY(-4px);transition:opacity .5s ease,transform .5s var(--ease)}
+  body.projects.plp-in .mhead{opacity:1;transform:none}
+  .mhead h1{font-size:18px;line-height:22px;letter-spacing:-.36px;color:var(--red)}
+  .mfilters{margin-top:24px;display:flex;flex-direction:column;gap:4px;font-size:18px;line-height:22px;letter-spacing:-.36px}
+  .mfilters a{transition:color .3s ease}
+  .mfilters a.on{color:var(--red)}
+  .gtog{display:flex;flex-direction:column;gap:8px}
+  .gt{position:relative;width:24px;height:24px;border:2px solid var(--ink);color:var(--ink);transition:color .3s,border-color .3s}
+  .gt.on{border-color:var(--red);color:var(--red)}
+  .gt::before,.gt::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+  .gt[data-g="large"]::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .gt[data-g="small"]::after{display:none}
+
+  /* Grid: two columns by default, one large column with + */
+  .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:23px;row-gap:24px;padding:34px 24px 0}
+  .row{display:contents}
+  .card{width:auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;cursor:default}
+  .plp.in .card{transition:opacity .7s ease calc(var(--i)*40ms),transform .9s var(--ease) calc(var(--i)*40ms)}
+  .cap{display:contents}
+  .num{position:static;grid-row:1;line-height:12px;margin-bottom:8px}
+  .ph{grid-row:2}
+  .t{grid-row:3;margin-top:10px;line-height:12px;column-gap:8px;row-gap:4px}
+  .t span:first-child{flex-basis:100%}
+  .s{grid-row:4;font-size:12px;line-height:15px;margin-top:4px}
+  .grid.large{grid-template-columns:1fr}
+  .grid.large .card{grid-template-columns:49px minmax(0,1fr)}
+  .grid.large .ph{grid-column:2;grid-row:1}
+  .grid.large .num{grid-column:1;grid-row:2;margin:10px 0 0}
+  .grid.large .t{grid-column:2;grid-row:2}
+  .grid.large .t span:first-child{flex-basis:auto}
+  .grid.large .s{grid-column:2;grid-row:3}
+
+  /* Additional projects */
+  .addl{padding:48px 24px 32px}
+  .addl h2{font-weight:700;font-size:24px;line-height:26px;letter-spacing:-.72px}
+  .tbl{display:none}
+  .mlist{display:flex;flex-direction:column;gap:20px;margin-top:24px}
+  .mlist div{border-top:2px solid var(--ink);padding-top:16px;font-size:18px;line-height:22px;letter-spacing:-.36px}
+  .mlist p{display:flex;gap:8px}
+  .mlist p+p{margin-top:4px;font-family:Life,Georgia,serif;font-weight:400;gap:4px}
+
+  /* Footer */
+  .foot{height:auto;display:grid;grid-template-columns:1fr 1fr;row-gap:48px;padding:24px;font-size:12px;line-height:15px}
+  .foot>*{position:static!important}
+  .foot .blurb{grid-column:1/-1;grid-row:1;width:auto;font-size:12px;line-height:15px;letter-spacing:-.24px}
+  .foot .links{grid-column:1;grid-row:2;line-height:23px}
+  .foot .links2{grid-column:2;grid-row:2;line-height:23px}
+  /* footer wordmark spans the full content width at any phone size */
+  .foot .logo{grid-column:1/-1;grid-row:3;--u:calc((100vw - 48px)/402);height:calc(var(--u)*32)}
+  .foot .logo .w{height:calc(var(--u)*40);width:calc(var(--u)*var(--fw))}
+  .foot .logo .w svg{width:calc(var(--u)*var(--fw))}
+  .foot .logo .w-the,.foot .logo .w-car{margin-right:calc(var(--u)*15.06)}
+  .foot .car{grid-column:1;grid-row:4;width:55px;height:84px;transform:none}
+  .foot .legal{grid-column:2;grid-row:4;flex-direction:column;gap:8px}
+}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -195,6 +301,20 @@ body.projects .plp{display:block}
 </nav>
 <a class="contact ui" href="#" data-noop>Get In Touch</a>
 
+<button class="burger ui" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-links">
+    <a href="#projects" id="mToProjects">Projects,</a>
+    <a href="#" data-noop>Information,</a>
+    <a href="#" data-noop>Clients + Collaborators</a>
+  </div>
+  <div class="menu-foot">
+    <a href="#" class="serif" data-noop>Get In Touch</a>
+    <svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h16.5M11.5 1l5 5-5 5"/></svg>
+    <a href="#" data-noop>info@thecarpoolgroup.com</a>
+  </div>
+</div>
+
 <section class="hero" id="hero" aria-label="Featured projects">
   <div id="slides"></div>
   <div class="hero-title ui">
@@ -205,6 +325,23 @@ body.projects .plp{display:block}
 </section>
 
 <main class="plp" id="plp">
+  <div class="mhead">
+    <div>
+      <h1>Projects</h1>
+      <div class="mfilters">
+        <a href="#" class="on" data-f="all">All,</a>
+        <a href="#" data-f="Runway Integration">Runway Integration,</a>
+        <a href="#" data-f="Product Innovation">Product Innovation,</a>
+        <a href="#" data-f="Editorial Campaign">Editorial Campaign,</a>
+        <a href="#" data-f="Social Content">Social Content,</a>
+        <a href="#" data-f="Event">Event</a>
+      </div>
+    </div>
+    <div class="gtog">
+      <button class="gt" data-g="large" aria-label="Large grid"></button>
+      <button class="gt on" data-g="small" aria-label="Two-column grid"></button>
+    </div>
+  </div>
   <div class="grid" id="grid"></div>
 
   <section class="addl">
@@ -213,6 +350,7 @@ body.projects .plp{display:block}
       <thead><tr><th>Partnership</th><th>Designer</th><th>Season</th><th>Project Type</th></tr></thead>
       <tbody id="tbl"></tbody>
     </table>
+    <div class="mlist" id="mlist"></div>
   </section>
 
   <footer class="foot">
@@ -230,6 +368,8 @@ body.projects .plp{display:block}
   const $ = s => document.querySelector(s);
   const body = document.body;
   const wait = ms => new Promise(r => setTimeout(r, ms));
+  const mq = matchMedia("(max-width:767px)");
+  const isMobile = () => mq.matches;
 
   /* ---------- Data ---------- */
   const SLIDES = [
@@ -323,6 +463,11 @@ body.projects .plp{display:block}
     dotEls.forEach(el => el.classList.remove('on'));
     show(0);
     await wait(1300); if (run !== introRun) return;
+    if (isMobile()) {                                   // mobile: logo stays full and rises to the top as the red fades
+      $('#curtain').classList.add('gone'); body.classList.remove('intro');
+      dotEls[0].classList.remove('on'); void dotEls[0].offsetWidth; dotEls[0].classList.add('on');
+      play(); return;
+    }
     logo.classList.add('mono');                         // 2. collapse to monogram
     await wait(850); if (run !== introRun) return;
     $('#curtain').classList.add('gone');                // red lifts to reveal slideshow
@@ -354,10 +499,12 @@ body.projects .plp{display:block}
   }
   buildGrid();
   $('#tbl').innerHTML = ADDL.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="serif">${r[2]}</td><td class="serif">${r[3]}</td></tr>`).join('');
+  $('#mlist').innerHTML = ADDL.map(r => `<div><p><span>${r[0]}</span><span>x</span><span>${r[1]}</span></p><p><span>${r[2]}</span><span>${r[3]}</span></p></div>`).join('');
 
   // 7. Hover a card: it expands, siblings in the row shrink
   let hoverT;
   grid.addEventListener('pointerover', e => {
+    if (isMobile() || e.pointerType === 'touch') return;   // no hover expand on mobile
     const card = e.target.closest('.card'); if (!card) return;
     const row = card.parentElement;
     clearTimeout(hoverT);
@@ -375,18 +522,29 @@ body.projects .plp{display:block}
   });
 
   // Filters
-  document.querySelectorAll('#filters a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    if (a.dataset.f === filter) return;
-    filter = a.dataset.f;
-    document.querySelectorAll('#filters a').forEach(x => x.classList.toggle('on', x === a));
+  function refresh(change){
     grid.classList.add('fading');
     setTimeout(() => {
-      buildGrid();
+      change();
       plp.classList.remove('in'); void plp.offsetWidth;
       grid.classList.remove('fading');
       requestAnimationFrame(() => plp.classList.add('in'));
     }, 350);
+  }
+  const fLinks = document.querySelectorAll('[data-f]');
+  fLinks.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (a.dataset.f === filter) return;
+    filter = a.dataset.f;
+    fLinks.forEach(x => x.classList.toggle('on', x.dataset.f === filter));
+    refresh(buildGrid);
+  }));
+  // Mobile grid size: + one large column, − two columns
+  const gts = document.querySelectorAll('.gt');
+  gts.forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('on')) return;
+    gts.forEach(x => x.classList.toggle('on', x === b));
+    refresh(() => grid.classList.toggle('large', b.dataset.g === 'large'));
   }));
 
   /* ---------- 5. Page transition: Home -> Projects ---------- */
@@ -407,7 +565,8 @@ body.projects .plp{display:block}
     leaving = true;
     clearNav();
     // Step 1: close the logo back to the monogram (nav slides back), fade the listing out
-    logo.classList.add('mono');
+    const mob = isMobile();
+    if (!mob) logo.classList.add('mono');
     body.classList.remove('logo-open','plp-in');
     plp.classList.add('leaving');
     // Step 2: once the monogram has closed, drop it to center and bring the slideshow back
@@ -416,20 +575,39 @@ body.projects .plp{display:block}
       plp.classList.remove('in','leaving');
       body.classList.remove('projects','paused','scrolled');
       const i = cur; cur = -1; show(i); play();
-    }, 800));
-    navT.push(setTimeout(() => { leaving = false; }, 1900));
+    }, mob ? 450 : 800));
+    navT.push(setTimeout(() => { leaving = false; }, mob ? 900 : 1900));
   }
   $('#toProjects').addEventListener('click', e => { e.preventDefault(); goProjects(); });
-  $('#logoWrap').addEventListener('click', e => { e.preventDefault(); goHome(); });
+  $('#logoWrap').addEventListener('click', e => { e.preventDefault(); if (body.classList.contains('menu-open')) { setMenu(false); } goHome(); });
+
+  /* ---------- Mobile menu ---------- */
+  const burger = $('#burger'), menu = $('#menu');
+  function setMenu(open){
+    body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    menu.setAttribute('aria-hidden', !open);
+  }
+  burger.addEventListener('click', () => { if (!body.classList.contains('intro')) setMenu(!body.classList.contains('menu-open')); });
+  $('#mToProjects').addEventListener('click', e => {
+    e.preventDefault(); setMenu(false);
+    if (body.classList.contains('projects')) scrollTo({top:0, behavior:'smooth'}); else goProjects();
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  // Crossing the breakpoint: put the logo in the right state for that layout
+  mq.addEventListener('change', () => {
+    setMenu(false); body.classList.remove('logo-open');
+    logo.classList.toggle('mono', !isMobile() && !body.classList.contains('intro'));
+  });
 
   /* ---------- 6. Hover monogram -> full logo (on Projects) ---------- */
   const logoWrap = $('#logoWrap');
-  logoWrap.addEventListener('pointerenter', () => {
-    if (!body.classList.contains('projects') || leaving) return;
+  logoWrap.addEventListener('pointerenter', e => {
+    if (!body.classList.contains('projects') || leaving || isMobile() || e.pointerType === 'touch') return;
     logo.classList.remove('mono'); body.classList.add('logo-open');
   });
-  logoWrap.addEventListener('pointerleave', () => {
-    if (!body.classList.contains('projects') || leaving) return;
+  logoWrap.addEventListener('pointerleave', e => {
+    if (!body.classList.contains('projects') || leaving || isMobile() || e.pointerType === 'touch') return;
     logo.classList.add('mono'); body.classList.remove('logo-open');
   });
 
