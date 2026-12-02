@@ -184,26 +184,27 @@ body.info .ipage{display:block}
 .i-sec>*{background:#fff}
 .i-head{position:sticky;top:0;z-index:5;padding:24px 0;margin-bottom:-24px;--hl:2px}
 .i-head::before{content:"";display:block;height:2px;background:var(--ink);margin-bottom:16px}
-.i-hrow{display:flex;justify-content:space-between;align-items:flex-start;line-height:18px;letter-spacing:-.14px}
+.i-hrow{display:flex;justify-content:space-between;align-items:flex-start;width:100%;padding:10px 0;margin:-10px 0;text-align:left;line-height:18px;letter-spacing:-.14px;cursor:pointer}
+.i-hrow:focus:not(:focus-visible){outline:none}
 .i-hname{display:flex;gap:24px}
 .i-nm{display:flex;gap:8px}
-.i-plus{position:relative;width:18px;height:18px;margin:0 -4px 0 0;color:var(--ink)}
+.i-plus{position:relative;flex:none;width:18px;height:18px;margin:0 -4px 0 0;color:var(--ink)}
 .i-plus::before,.i-plus::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
 .i-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
 .i-head.open .i-plus::before{transform:translate(-50%,-50%) rotate(45deg)}
 .i-head.open .i-plus::after{transform:translate(-50%,-50%) rotate(135deg)}
-@media (hover:hover){.i-plus:hover{color:var(--red)}}
+@media (hover:hover){.i-hrow:hover .i-plus{color:var(--red)}}
 /* Section jump menu: wipes down from under the header row, like the Additional Projects rows */
 .i-menu{position:absolute;left:0;right:0;top:calc(100% - 16px);background:#fff;padding-bottom:16px;
-  clip-path:inset(0 0 100% 0);transition:clip-path .32s var(--ease);pointer-events:none}
-.i-head.open .i-menu{clip-path:inset(0 0 -2px 0);pointer-events:auto}
+  clip-path:inset(0 -24px 100% -24px);transition:clip-path .32s var(--ease);pointer-events:none}
+.i-head.open .i-menu{clip-path:inset(0 -24px -2px -24px);pointer-events:auto}
 .i-menu a{display:flex;gap:24px;border-top:2px solid var(--ink);position:relative;padding:14px 0 10px;line-height:18px;letter-spacing:-.14px;
   opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .3s var(--ease),color .2s ease}
 .i-menu a:last-child{border-bottom:2px solid var(--ink)}
 .i-head.open .i-menu a{opacity:1;transform:none;transition-delay:calc(var(--n)*35ms + 60ms),calc(var(--n)*35ms + 60ms),0s}
 .i-menu a>span{position:relative;z-index:2}
 /* red bar: always on the current section; on hover it wipes down over the row, covering both strokes */
-.i-menu a::before{content:"";position:absolute;z-index:1;left:0;right:0;top:-2px;bottom:-2px;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .32s var(--ease)}
+.i-menu a::before{content:"";position:absolute;z-index:1;left:-24px;right:-24px;top:-2px;bottom:-2px;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .32s var(--ease)}
 .i-menu a.on{color:#fff}
 .i-menu a.on::before{transform:scaleY(1)}
 @media (hover:hover){.i-menu a:hover{color:#fff}.i-menu a:hover::before{transform:scaleY(1);transform-origin:top}}
@@ -929,15 +930,15 @@ body.info .ipage{display:block}
   secs.forEach((sec, k) => {
     sec.insertAdjacentHTML('afterbegin', `
       <div class="i-head">
-        <div class="i-hrow"><span class="i-hname"><span>${num(k)}</span>${nameHTML(sec.dataset.name)}</span>
-          <button class="i-plus" aria-label="Jump to a section" aria-expanded="false"></button></div>
+        <button class="i-hrow" aria-expanded="false"><span class="i-hname"><span>${num(k)}</span>${nameHTML(sec.dataset.name)}</span>
+          <span class="i-plus" aria-hidden="true"></span></button>
         <nav class="i-menu">${secs.map((s, j) => `<a href="#" data-j="${j}" style="--n:${j}" class="${j === k ? 'on' : ''}"><span>${num(j)}</span>${nameHTML(s.dataset.name)}</a>`).join('')}</nav>
       </div>`);
   });
   const heads = [...document.querySelectorAll('.i-head')];
-  const closeMenus = except => heads.forEach(h => { if (h !== except) { h.classList.remove('open'); h.querySelector('.i-plus').setAttribute('aria-expanded', false); } });
+  const closeMenus = except => heads.forEach(h => { if (h !== except) { h.classList.remove('open'); h.querySelector('.i-hrow').setAttribute('aria-expanded', false); } });
   heads.forEach(h => {
-    const btn = h.querySelector('.i-plus');
+    const btn = h.querySelector('.i-hrow');
     btn.addEventListener('click', e => {
       e.stopPropagation();
       const open = !h.classList.contains('open');
