@@ -130,7 +130,7 @@ body.projects .plp{display:block}
 .tbl th,.tbl td{text-align:left;width:23.3333vw}
 .tbl th:first-child,.tbl td:first-child{padding-left:24px;width:23.3333vw}
 .tbl th{font-size:14px;line-height:14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.tbl td{position:relative;font-size:18px;line-height:18px;height:52px;border-bottom:2px solid var(--ink);transition:color .2s ease}
+.tbl td{position:relative;font-size:18px;line-height:18px;height:52px;padding-top:3px;border-bottom:2px solid var(--ink);transition:color .2s ease}
 .tbl td>span{position:relative;z-index:1}
 /* Hover: red wipes down over the row (covering both strokes, full bleed), text goes white,
    and the photo follows the cursor. Leaving, the red carries on down and out. */
@@ -174,10 +174,12 @@ body.info .ipage{display:block}
 .i-cta.on{pointer-events:auto}
 .i-cta p{font-size:40px;line-height:44px;letter-spacing:-.8px}
 .i-cta a{display:flex;align-items:center;gap:8px;line-height:18px;letter-spacing:-.14px;transition:color .25s ease}
-.i-cta a svg{width:13px;height:15px}
-@media (hover:hover){.i-cta a:hover{color:var(--red)}}
-.i-col{position:relative;z-index:51;width:720px;max-width:100%;margin:0 auto;padding:0 24px 24px;background:#fff;display:flex;flex-direction:column;gap:24px}
+.i-cta a svg{width:13px;height:15px;transition:transform .35s var(--ease)}
+@media (hover:hover){.i-cta a:hover{color:var(--red)}.i-cta a:hover svg{transform:translateX(4px)}}
+.i-col{position:relative;z-index:51;width:max(calc(40vw + 144px),684px);max-width:1200px;margin:0 0 0 calc(30vw - 72px);padding:0 24px 24px;background:#fff;display:flex;flex-direction:column;gap:24px}
 .i-end{height:100vh}
+/* content text lines up with the nav links and the column always covers them; on tablet widths it just centres */
+@media (max-width:1100px) and (min-width:768px){.i-col{margin:0 auto;width:min(684px,100%)}}
 .i-sec{display:flex;flex-direction:column;gap:48px;isolation:isolate}
 .i-sec>*{background:#fff}
 .i-head{position:sticky;top:0;z-index:5;padding:24px 0;margin-bottom:-24px;--hl:2px}
@@ -195,12 +197,16 @@ body.info .ipage{display:block}
 .i-menu{position:absolute;left:0;right:0;top:calc(100% - 16px);background:#fff;padding-bottom:16px;
   clip-path:inset(0 0 100% 0);transition:clip-path .32s var(--ease);pointer-events:none}
 .i-head.open .i-menu{clip-path:inset(0 0 -2px 0);pointer-events:auto}
-.i-menu a{display:flex;gap:24px;border-top:2px solid var(--ink);padding:12px 0;line-height:18px;letter-spacing:-.14px;
+.i-menu a{display:flex;gap:24px;border-top:2px solid var(--ink);position:relative;padding:14px 0 10px;line-height:18px;letter-spacing:-.14px;
   opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .3s var(--ease),color .2s ease}
 .i-menu a:last-child{border-bottom:2px solid var(--ink)}
 .i-head.open .i-menu a{opacity:1;transform:none;transition-delay:calc(var(--n)*35ms + 60ms),calc(var(--n)*35ms + 60ms),0s}
-.i-menu a.on{color:var(--red)}
-@media (hover:hover){.i-menu a:hover{color:var(--red)}}
+.i-menu a>span{position:relative;z-index:2}
+/* red bar: always on the current section; on hover it wipes down over the row, covering both strokes */
+.i-menu a::before{content:"";position:absolute;z-index:1;left:0;right:0;top:-2px;bottom:-2px;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .32s var(--ease)}
+.i-menu a.on{color:#fff}
+.i-menu a.on::before{transform:scaleY(1)}
+@media (hover:hover){.i-menu a:hover{color:#fff}.i-menu a:hover::before{transform:scaleY(1);transform-origin:top}}
 .i-text{font-family:Life,Georgia,serif;font-weight:400;font-size:24px;line-height:26.4px;letter-spacing:-.48px}
 .i-text p+p{margin-top:26.4px}
 .i-fig{display:flex;flex-direction:column;gap:8px}
@@ -216,8 +222,8 @@ body.info .ipage{display:block}
 .i-offer{display:flex;flex-direction:column;gap:8px}
 .i-h3{font-size:24px;line-height:26.4px;letter-spacing:-.72px}
 .i-h3+.i-text{margin-top:0}
-.i-ex{padding-left:336px;display:flex;flex-direction:column;gap:8px}
-.i-ex .i-ph{width:336px}
+.i-ex{padding-left:50%;display:flex;flex-direction:column;gap:8px}
+.i-ex .i-ph{width:100%}
 .i-ex p{font-family:Life,Georgia,serif;font-weight:400;line-height:18px;letter-spacing:-.14px}
 .i-ex b{font-family:Folio,sans-serif;font-weight:700}
 .i-ex b:first-child{margin-right:28px}
@@ -340,9 +346,13 @@ body.info .ipage{display:block}
   body.info .logo-wrap,body.info .burger{filter:none}
   .i-hero>img.d{display:none}
   .i-hero>img.m{display:block;object-position:36% 52%;transform:scale(1.89);transform-origin:36% 52%}
-  .i-shade,.i-cta{display:none}
-  .i-title{font-size:24px;line-height:26.4px;letter-spacing:-.72px;top:calc(50vh - 71px);top:calc(50svh - 71px)}
-  .i-col{width:auto;margin-top:-116px;z-index:2}
+  .i-shade{display:none}
+  /* "Information" and the end CTA share one spot, centred in the visible screen; the CTA replaces the title as the content leaves */
+  .i-cta{left:24px;right:24px;align-items:flex-start;gap:24px;top:calc(50vh - 13px);top:calc(50svh - 13px)}
+  .i-cta p{font-size:24px;line-height:26.4px;letter-spacing:-.72px}
+  .i-title{opacity:calc(1 - var(--cta,0))}
+  .i-title{font-size:24px;line-height:26.4px;letter-spacing:-.72px;top:calc(50vh - 13px);top:calc(50svh - 13px)}
+  .i-col{width:auto;max-width:none;margin:-116px 0 0;z-index:2}
   /* once the content reaches the top, the header turns solid so the menu stays reachable */
   body.info.info-solid:not(.menu-open) .head-bg{opacity:1}
   body.info.info-solid:not(.menu-open) .logo-wrap,body.info.info-solid:not(.menu-open) .burger{color:var(--ink)}
@@ -891,11 +901,15 @@ body.info .ipage{display:block}
   });
 
   /* ---------- Information: scroll overlay, CTA reveal, section menu ---------- */
-  const iCol = $('#iCol'), iCta = $('#iCta');
+  const iCol = $('#iCol'), iCta = $('#iCta'), iHero = $('.i-hero');
   const clamp = v => Math.min(1, Math.max(0, v));
   function infoScroll(){
     if (page() !== 'info') return;
     const vh = innerHeight, r = iCol.getBoundingClientRect();
+    // CTA fades in as the content scrolls away (on mobile it also takes over from "Information")
+    const cta = clamp((vh * .62 - r.bottom) / (vh * .3));
+    iHero.style.setProperty('--cta', cta.toFixed(3));
+    iCta.classList.toggle('on', cta > .5);
     if (isMobile()) {
       body.style.setProperty('--dim', 0);
       body.classList.toggle('info-solid', r.top <= 64 && r.bottom > 64);
@@ -904,9 +918,6 @@ body.info .ipage{display:block}
       const inP = clamp((vh - r.top) / (vh * .5));
       const outP = clamp((vh - r.bottom) / (vh * .6));
       body.style.setProperty('--dim', (inP * (1 - outP)).toFixed(3));
-      const cta = clamp((vh * .62 - r.bottom) / (vh * .3));
-      iCta.style.setProperty('--cta', cta.toFixed(3));
-      iCta.classList.toggle('on', cta > .5);
     }
   }
   addEventListener('resize', infoScroll);
