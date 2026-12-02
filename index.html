@@ -408,7 +408,8 @@ body.touch #touchPage,body.terms #termsPage{display:block}
 .git-row a .em{font-family:Life,Georgia,serif;font-weight:400;text-align:right}
 @media (hover:hover){.git-row a:hover{color:var(--red)}.git-row a:hover svg{transform:translateX(6px)}}
 .lg{padding:153px 24px 96px}
-.lg-tabs{display:flex;flex-direction:column;align-items:flex-start;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.lg-tabs{display:flex;flex-direction:column;align-items:flex-start;font-size:40px;line-height:44px;letter-spacing:-.8px;
+  position:sticky;top:153px;z-index:2}   /* stays put while the text scrolls; leaves with the footer */
 .lg-tabs a{transition:color .25s ease}
 .lg-tabs a.on{color:var(--red)}
 @media (hover:hover){.lg-tabs a:hover{color:var(--red)}}
@@ -591,7 +592,7 @@ body.touch #touchPage,body.terms #termsPage{display:block}
   .git-row a svg{display:none}
   .git-row a .em{text-align:left;letter-spacing:-.48px}
   .lg{padding:74px 24px 48px}
-  .lg-tabs{font-size:18px;line-height:21.6px;letter-spacing:-.36px;gap:4px}
+  .lg-tabs{font-size:18px;line-height:21.6px;letter-spacing:-.36px;gap:4px;position:static}   /* pinned on desktop only */
   .lg-body{margin:48px 0 0;width:auto}
 
   /* Hide-on-scroll header: mobile timings */
