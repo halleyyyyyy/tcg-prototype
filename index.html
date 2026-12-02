@@ -257,6 +257,11 @@ body.clients .cpage{display:block}
 body.scrolled .s-hint{opacity:0}
 /* same arrow as Get In Touch, turned to point down */
 .s-hint svg{width:13px;height:15px;transform:translate(-4.5px,1.7px) rotate(90deg)}   /* nudge so the arrow itself sits on the 24px margins */
+/* Page load: the hero image arrives first, then the title rises in, then the arrow (same motion as the Projects grid).
+   Uses an animation that only holds its start state, so the title's own opacity (mobile CTA swap) still works afterwards. */
+@keyframes heroIn{from{opacity:0;translate:0 24px}}
+.ipage.in .i-title,.cpage.in .c-title{animation:heroIn .9s var(--ease) .55s backwards}
+.ipage.in .s-hint,.cpage.in .s-hint{animation:heroIn .9s var(--ease) .8s backwards}
 .c-body{position:relative;background:#fff;padding-top:24px}
 .c-intro{padding:0 24px;font-family:Life,Georgia,serif;font-weight:400;font-size:40px;line-height:44px;letter-spacing:-.8px}
 /* Designers / Partners: sits under the intro, then locks under the main nav (same row as the Projects filters) */
