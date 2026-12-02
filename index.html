@@ -1122,15 +1122,19 @@ body.menu-lock{overflow:hidden}
   });
   document.addEventListener('click', e => { if (!e.target.closest('.i-head')) closeMenus(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
-  // While the jump menu is open the page holds still (wheel, trackpad, touch and scroll keys).
-  // Blocking the input instead of hiding overflow avoids the page jumping sideways when a scrollbar disappears.
+  // Scrolling closes the jump menu: any scroll the person starts (wheel, trackpad, touch, scroll keys) shuts it
+  // and the page scrolls as normal. Listens to the gestures rather than 'scroll' so a jump from the menu
+  // (which scrolls the page itself) and leftover trackpad momentum from before it opened don't count.
   const menuOpen = () => heads.some(h => h.classList.contains('open'));
-  const hold = e => { if (menuOpen()) e.preventDefault(); };
-  addEventListener('wheel', hold, {passive:false});
-  addEventListener('touchmove', hold, {passive:false});
+  let openedAt = 0, wasOpen = false;
+  new MutationObserver(() => { const o = menuOpen(); if (o && !wasOpen) openedAt = performance.now(); wasOpen = o; })
+    .observe($('#iCol'), {subtree:true, attributes:true, attributeFilter:['class']});
+  const closeOnScroll = () => { if (menuOpen() && performance.now() - openedAt > 250) closeMenus(); };
+  addEventListener('wheel', closeOnScroll, {passive:true});
+  addEventListener('touchmove', closeOnScroll, {passive:true});
   addEventListener('keydown', e => {
-    if (!menuOpen() || e.target.closest('input,textarea')) return;
-    if ([' ','PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key)) e.preventDefault();
+    if (e.target.closest('input,textarea')) return;
+    if ([' ','PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key)) closeOnScroll();
   });
 
   /* ---------- Clients + Collaborators ---------- */
