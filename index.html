@@ -61,7 +61,7 @@ body.projects .logo-wrap{transform:translateY(0);color:var(--ink)}
 .nav-row a{transition:opacity .25s ease,color .5s ease}
 @media (hover:hover){.nav-row:hover a{opacity:.45}.nav-row a:hover{opacity:1}}
 .nav-row a.on{color:var(--red)}
-body:not(.projects):not(.info):not(.clients) .nav-row a.on{color:inherit}
+body:not(.projects):not(.info):not(.clients):not(.case) .nav-row a.on{color:inherit}
 .filters{margin-top:10px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .5s ease,transform .5s var(--ease)}
 body.projects.plp-in .filters{opacity:1;transform:none;pointer-events:auto}
 .contact{position:fixed;right:24px;top:24px;z-index:50;color:#fff;transition:color .7s ease,opacity .6s}
@@ -111,7 +111,7 @@ body.projects .plp{display:block}
 .grid{transition:opacity .35s ease}
 .grid.fading{opacity:0}
 .row{display:flex;align-items:flex-start;gap:var(--gut);padding:0 var(--gut);margin-bottom:52px}
-.card{flex:none;width:var(--col);transition:width .75s var(--ease);cursor:pointer;
+.card{flex:none;width:var(--col);transition:width .75s var(--ease);cursor:default;
   opacity:0;transform:translateY(24px)}
 .plp.in .card{opacity:1;transform:none;transition:width .75s var(--ease),opacity .7s ease calc(var(--i)*45ms),transform .9s var(--ease) calc(var(--i)*45ms)}
 .ph{aspect-ratio:3/2;overflow:hidden;background:#eee}
@@ -120,6 +120,7 @@ body.projects .plp{display:block}
 .num{position:absolute;left:-48px;top:0;line-height:18px}
 .t{display:flex;flex-wrap:wrap;column-gap:8px;line-height:18px;margin-top:-2px}
 .s{font-family:Life,Georgia,serif;font-weight:400;font-size:14px;line-height:18px;margin-top:2px}
+.card.has-cs{cursor:pointer}
 .row[data-active] .card{width:var(--small)}
 .row[data-active] .card.is-active{width:var(--big)}
 .row[data-active] .card:not(.is-active) .cap{opacity:0;transition:opacity .15s ease}
@@ -309,6 +310,64 @@ body.scrolled .s-hint{opacity:0}
 body.menu-lock{overflow:hidden}
 .c-pop{display:none}
 
+/* ---------- Case study ---------- */
+body.case{overflow:auto}
+body.case .hero{opacity:0;pointer-events:none}
+body.case .logo-wrap{transform:translateY(0)}
+body.case.cs-solid .head-bg{opacity:1}
+body.case.cs-solid .logo-wrap,body.case.cs-solid .nav,body.case.cs-solid .contact{color:var(--ink)}
+.spage{display:none;position:relative;background:#fff;transition:opacity .45s ease}
+body.case .spage{display:block}
+.spage.leaving{opacity:0}
+.cs-hero{position:relative;height:100vh;overflow:hidden;background:#111}
+.cs-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-title{position:absolute;left:24px;right:24px;top:calc(50% - 44px);display:grid;grid-template-columns:1fr 1fr;column-gap:24px;color:#fff;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.cs-title>span:nth-child(even){text-align:right}
+.cs-title .x{display:flex;gap:24px}
+.cs-title.m{display:none}
+.spage.in .cs-title{animation:heroIn .9s var(--ease) .3s backwards}
+/* the card photo that grows into the hero when opened from Projects */
+.cs-fly{position:fixed;z-index:49;object-fit:cover;pointer-events:none;transition:left .9s var(--ease),top .9s var(--ease),width .9s var(--ease),height .9s var(--ease)}
+.cs-body{display:flex;flex-direction:column;gap:96px;padding-top:24px}
+.cs-text{padding:0 24px;font-family:Life,Georgia,serif;font-weight:400;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.cs-label{display:none}
+.cs-ph{position:relative;overflow:hidden;background:#eee}
+.cs-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.cs-ph.tall{aspect-ratio:3/4}
+.cs-ph.wide{aspect-ratio:3/2}
+.cs-info{display:grid;grid-template-columns:minmax(0,1fr) var(--big);column-gap:var(--gut);align-items:start;padding:0 var(--gut) 0 24px}
+.cs-info .txt{display:flex;flex-direction:column;gap:48px;max-width:var(--big)}
+.cs-info h3{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+.cs-info p{font-family:Life,Georgia,serif;font-weight:400;font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+.cs-inset{display:grid;grid-template-columns:repeat(2,var(--big));justify-content:space-between;align-items:start;padding:0 var(--gut)}
+.cs-quote{display:flex;flex-direction:column;gap:16px;padding:0 var(--gut)}
+.cs-quote p,.cs-quote cite{max-width:579px;font-size:24px;line-height:26.4px}
+.cs-quote p{font-family:Life,Georgia,serif;font-weight:400;letter-spacing:-.48px}
+.cs-quote cite{font-style:normal;letter-spacing:-.72px}
+.cs-single{width:40.2083vw;margin:0 auto}
+.cs-duo{display:grid;grid-template-columns:1fr 1fr}
+.cs-credits{padding:0 24px}
+.cs-credits::before{content:"";display:block;height:2px;background:var(--ink);margin-bottom:16px}
+.cs-credits>div{width:359px;padding:0 24px;line-height:18px;letter-spacing:-.14px}
+.cs-credits h4{margin-bottom:8px}
+.cs-credits dl{display:grid;grid-template-columns:167px 1fr;font-family:Life,Georgia,serif;font-weight:400}
+.cs-credits dd{margin:0}
+.cs-back{align-self:flex-start;margin-left:24px;display:flex;align-items:center;gap:16px;font-size:40px;line-height:44px;letter-spacing:-.8px;transition:color .25s ease}
+.cs-back svg{flex:none;width:24px;height:16px;transform:translateY(-.1em);transition:transform .35s var(--ease)}
+@media (hover:hover){.cs-back:hover{color:var(--red)}.cs-back:hover svg{transform:translate(-4px,-.1em)}}
+.cs-press h4{text-align:center;line-height:18px;letter-spacing:-.14px;margin-bottom:16px}
+/* Marquees: always moving; drag (or swipe / sideways trackpad) to scrub; holding down pauses */
+.mq{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mq.drag{cursor:grabbing}
+.mq-track{display:flex;width:max-content;will-change:transform}
+.mq img{pointer-events:none;-webkit-user-drag:none}
+.mq.runway .mq-track{gap:var(--gut)}
+.mq.runway .cs-ph{flex:none;width:var(--col);aspect-ratio:2/3}
+.mq.press{--ps:1;height:calc(81px*var(--ps))}
+.mq.press .mq-track{height:100%;align-items:center;gap:calc(96px*var(--ps))}
+.mq.press img{flex:none;width:calc(240px*var(--ps));height:calc(var(--h)*var(--ps));object-fit:contain}
+.mq.press img.n{width:calc(49px*var(--ps))}
+
 /* ---------- Mobile-only pieces (hidden on desktop) ---------- */
 .burger,.menu,.mhead,.mlist{display:none}
 
@@ -447,6 +506,31 @@ body.menu-lock{overflow:hidden}
   .i-how .i-h3 span:first-child{display:none}
   .m-only{display:inline}
   .d-only{display:none}
+
+  /* Case study */
+  body.case.cs-solid:not(.menu-open) .burger{color:var(--ink)}
+  .cs-title.d{display:none}
+  .cs-title.m{display:flex;flex-direction:column;gap:24px;top:calc(50% - 55px);font-size:24px;line-height:26.4px;letter-spacing:-.72px}
+  .cs-title.m .x{gap:8px}
+  .cs-title.m>span:last-child{text-align:right}
+  .cs-body{gap:48px}
+  .cs-text{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+  .cs-label{display:block;font-size:14px;line-height:18px;letter-spacing:-.14px;margin-bottom:16px;font-family:Folio,sans-serif;font-weight:700}
+  .cs-info{grid-template-columns:1fr;row-gap:24px;padding:0 24px}
+  .cs-info .cs-ph{order:-1}
+  .cs-info .txt{gap:24px;max-width:none}
+  .cs-info h3,.cs-info p{font-size:14px;line-height:18px;letter-spacing:-.14px}
+  .cs-inset{grid-template-columns:1fr;row-gap:48px;padding:0 24px}
+  .cs-quote{padding:0 24px;gap:0}
+  .cs-quote p,.cs-quote cite{max-width:none;font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+  .cs-single{width:auto;margin:0 24px}
+  .cs-credits>div{width:auto;padding:0}
+  .cs-credits dl{grid-template-columns:1fr 1fr}
+  .cs-back{font-size:24px;line-height:26.4px;letter-spacing:-.72px}
+  .mq.runway .mq-track{gap:24px}
+  .mq.runway .cs-ph{width:160px}
+  .cs-press h4{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+  .mq.press{--ps:.4938}
 
   /* Clients + Collaborators */
   body.clients.cc-solid:not(.menu-open) .burger{color:var(--ink)}
@@ -711,6 +795,73 @@ body.menu-lock{overflow:hidden}
     <div class="c-logos" id="cLogos"></div>
   </div>
 </main>
+<main class="spage" id="case" data-case="nothing">
+  <div class="cs-hero">
+    <img src="assets/img/02-nothing.jpg" alt="Nothing Technology x Jane Wade, SS26 runway">
+    <h1 class="cs-title d"><span>Nothing Technology</span><span>SS26</span><span class="x"><span>x</span><span>Jane Wade</span></span><span>Runway</span></h1>
+    <h1 class="cs-title m"><span><span>Nothing Technology</span><span class="x"><span>x</span><span>Jane/Wade</span></span></span><span>SS26 Runway</span></h1>
+  </div>
+  <div class="cs-body" id="csBody">
+    <p class="cs-text">Nothing Tech partnered with Jane Wade to seamlessly integrate its minimalist consumer electronics into the designer's NYFW runway show, positioning the brand as the tech accessory of choice for the next generation of fashion consumers.</p>
+    <section class="cs-info">
+      <div class="txt">
+        <div><h3>Partnership Opportunity</h3><p>In The Fulfillment, Jane Wade descended from the executive suites to the warehouse floor — a study in how style and utility intersect. Every garment paid homage to the workers who keep systems moving. This ethos mirrors Nothing Technology’s own principles of honest design and transparent craftsmanship. Both brands celebrate the beauty of the mechanics that make things work — Wade through exposed seams and hardware; Nothing through clear casings and visible circuits. Together they crafted a visual language of technology as the new workwear.</p></div>
+        <div><h3>Key Outcomes</h3><p>Rather than treating phones and headphones as afterthoughts, Wade wove Nothing’s devices into the garments themselves — embedding earbuds, headphones, and smart devices into pockets, straps, and lapels so that each piece felt alive with technology. Nothing’s clean, minimal design became a natural extension of Wade’s aesthetic — a study in productivity, labor, and how our bodies interact with machines. Phones rested on belts, headphones framed collars, and earbuds gleamed like functional jewelry — a quiet acknowledgment that technology has become the modern tool of work and identity.</p></div>
+      </div>
+      <div class="cs-ph tall"><img src="assets/img/cs/nothing/info.jpg" alt="" loading="lazy"></div>
+    </section>
+    <div class="cs-ph wide"><img src="assets/img/cs/nothing/fb1.jpg" alt="" loading="lazy"></div>
+    <section class="cs-inset">
+      <div class="cs-ph tall"><img src="assets/img/cs/nothing/in1a.jpg" alt="" loading="lazy"></div>
+      <div class="cs-ph tall"><img src="assets/img/cs/nothing/in1b.jpg" alt="" loading="lazy"></div>
+    </section>
+    <div class="cs-ph wide"><img src="assets/img/cs/nothing/fb2.jpg" alt="" loading="lazy"></div>
+    <div class="cs-text"><h4 class="cs-label">The Product Featured</h4>Models featured Phone (3), Headphone (1), and Ear (3) CMF Watch Pro (3) with the accessories integrated seamlessly in Jane's designs on the runway. With features like 80 hours of playback, Adaptive ANC, Noise Cancellation, and Glyph Interface, Nothing Tech provided a fashion forward, future-driven solution for the 9-5er who is perpetually on the go.</div>
+    <div class="mq runway" aria-label="Runway looks"><div class="mq-track">
+      <div class="cs-ph"><img src="assets/img/cs/nothing/rw1.jpg" alt="" draggable="false" loading="lazy"></div>
+      <div class="cs-ph"><img src="assets/img/cs/nothing/rw2.jpg" alt="" draggable="false" loading="lazy"></div>
+      <div class="cs-ph"><img src="assets/img/cs/nothing/rw3.jpg" alt="" draggable="false" loading="lazy"></div>
+      <div class="cs-ph"><img src="assets/img/cs/nothing/rw4.jpg" alt="" draggable="false" loading="lazy"></div>
+      <div class="cs-ph"><img src="assets/img/cs/nothing/rw5.jpg" alt="" draggable="false" loading="lazy" style="object-position:100% 50%"></div>
+    </div></div>
+    <section class="cs-inset">
+      <div class="cs-ph tall"><img src="assets/img/cs/nothing/in2a.jpg" alt="" loading="lazy"></div>
+      <div class="cs-ph wide"><img src="assets/img/cs/nothing/in2b.jpg" alt="" loading="lazy"></div>
+    </section>
+    <div class="cs-ph wide"><img src="assets/img/cs/nothing/fb3.jpg" alt="" loading="lazy"></div>
+    <section class="cs-press">
+      <h4>Moments In The Media</h4>
+      <div class="mq press" aria-label="Press coverage"><div class="mq-track">
+        <img src="assets/img/cs/nothing/p1.png" alt="" draggable="false" style="--h:63px">
+        <img src="assets/img/cs/nothing/p2.png" alt="" draggable="false" style="--h:81px">
+        <img src="assets/img/cs/nothing/p3.png" alt="" draggable="false" style="--h:43px">
+        <img src="assets/img/cs/nothing/p4.jpg" alt="" draggable="false" style="--h:68px">
+        <img src="assets/img/cs/nothing/p5.png" alt="" draggable="false" style="--h:61px">
+        <img src="assets/img/cs/nothing/p6.png" alt="" draggable="false" style="--h:55px">
+        <img class="n" src="assets/img/cs/nothing/p7.jpg" alt="" draggable="false" style="--h:77px">
+      </div></div>
+    </section>
+    <section class="cs-inset">
+      <div class="cs-ph wide"><img src="assets/img/cs/nothing/in3a.jpg" alt="" loading="lazy"></div>
+      <div class="cs-ph tall"><img src="assets/img/cs/nothing/in3b.jpg" alt="" loading="lazy"></div>
+    </section>
+    <blockquote class="cs-quote">
+      <p>“Wade explained that the collaboration was ‘a long time coming’ and emphasized her intent for it to feel deeply embedded in the collection rather than tacked on. ‘Tech has always been a part of my shows, so my team and I wanted to work with someone who shared that vision,’ Wade explained. The collaboration felt seamless, as both brands embrace a deconstructed, futuristic aesthetic—making Nothing’s hardware the perfect complement to her evolving vision of workwear.”</p>
+      <cite>Grace Clarke for L’Officiel<br>September 16, 2025</cite>
+    </blockquote>
+    <div class="cs-ph wide cs-single"><img src="assets/img/cs/nothing/single.jpg" alt="" loading="lazy"></div>
+    <section class="cs-duo">
+      <div class="cs-ph tall"><img src="assets/img/cs/nothing/duo1.jpg" alt="" loading="lazy"></div>
+      <div class="cs-ph tall"><img src="assets/img/cs/nothing/duo2.jpg" alt="" loading="lazy"></div>
+    </section>
+    <section class="cs-credits"><div>
+      <h4>Credits</h4>
+      <dl><dt>Campaign assets:</dt><dd>Lian Benoit</dd><dt>Direction:</dt><dd>Jane Wade</dd><dt>Usage rights:</dt><dd>Nothing Tech</dd></dl>
+    </div></section>
+    <a class="cs-back" href="#projects" id="csBack"><svg viewBox="0 0 24 16" fill="currentColor"><path d="M24 9.174H4.231L6.333 11.358L9.276 14.362L7.673 16L0 8L7.673 0L9.276 1.638L6.333 4.642L4.231 6.826L24 6.826V9.174Z"/></svg>See All Projects</a>
+  </div>
+</main>
+
 <div class="c-pop" id="cPop" aria-hidden="true">
   <div class="c-panel" role="dialog" aria-modal="true" aria-labelledby="cpName" tabindex="-1">
     <div class="c-ptop"><span id="cpName"></span><button class="c-x" id="cpX" aria-label="Close"></button></div>
@@ -753,6 +904,7 @@ body.menu-lock{overflow:hidden}
     ['Lime','LL, LLC','SS24 Capsule Collection','15-lime.jpg','50% 40%'],
     ['Docusign','Jane/Wade','SS24 Runway','16-docusign.jpg'],
   ].map(([a,b,s,img,pos],i)=>({n:i+1,a,b,s,img,pos}));
+  PROJECTS[1].cs = 'nothing';   // projects with a case study open it when clicked
   // Placeholder mapping from project subtitle to filter category (prototype only)
   const cats = s => /Runway/.test(s) ? ['Runway Integration'] :
                     /Capsule/.test(s) ? ['Product Innovation'] :
@@ -851,7 +1003,7 @@ body.menu-lock{overflow:hidden}
     let html = '';
     for (let r = 0; r < list.length; r += 4) {
       html += '<div class="row">' + list.slice(r, r+4).map((p,k) => `
-        <article class="card" style="--i:${r+k}">
+        <article class="card${p.cs ? ' has-cs' : ''}" style="--i:${r+k}" ${p.cs ? `data-cs="${p.cs}"` : ''}>
           <div class="ph"><img src="assets/img/${p.img}" alt="" loading="lazy" ${p.pos ? `style="object-position:${p.pos}"` : ''}></div>
           <div class="cap">
             <span class="num">(${String(p.n).padStart(2,'0')})</span>
@@ -943,8 +1095,8 @@ body.menu-lock{overflow:hidden}
   /* ---------- 5. Page transition: Home -> Projects ---------- */
   let navT = [];
   const clearNav = () => { navT.forEach(clearTimeout); navT = []; };
-  const info = $('#info'), clients = $('#clients');
-  const page = () => ['projects','info','clients'].find(p => body.classList.contains(p)) || 'home';
+  const info = $('#info'), clients = $('#clients'), caseEl = $('#case');
+  const page = () => ['projects','info','clients','case'].find(p => body.classList.contains(p)) || 'home';
   const setNavOn = p => { ['#toProjects','#toInfo','#toClients'].forEach(s => $(s).classList.toggle('on', s === '#to' + p)); };
   // Fade out whichever sub-page is showing, then hand over to the next one
   function leaveCurrent(delay, next){
@@ -952,12 +1104,12 @@ body.menu-lock{overflow:hidden}
     if (!isMobile()) logo.classList.add('mono');
     body.classList.remove('logo-open','plp-in');
     if (p === 'home') { next(); return; }
-    ({projects:plp, info, clients})[p].classList.add('leaving');
+    ({projects:plp, info, clients, case:caseEl})[p].classList.add('leaving');
     closePop();
     navT.push(setTimeout(() => {
       scrollTo({top:0});
-      [plp, info, clients].forEach(el => el.classList.remove('in','leaving'));
-      body.classList.remove('projects','info','info-solid','clients','cc-solid','scrolled');
+      [plp, info, clients, caseEl].forEach(el => el.classList.remove('in','leaving'));
+      body.classList.remove('projects','info','info-solid','clients','cc-solid','case','cs-solid','scrolled');
       body.style.removeProperty('--dim');
       next();
     }, delay));
@@ -994,6 +1146,38 @@ body.menu-lock{overflow:hidden}
       ccScroll();
       requestAnimationFrame(() => requestAnimationFrame(() => clients.classList.add('in')));
     });
+  }
+  /* ---------- Case study ---------- */
+  // From a Projects card on desktop the card photo grows to fill the screen and becomes the hero, then the title fades in.
+  // On mobile (and from anywhere else) the page simply fades in.
+  function openCase(fade){
+    caseEl.classList.remove('in');
+    if (fade) caseEl.style.opacity = 0;
+    body.classList.add('case');
+    csScroll();
+    requestAnimationFrame(() => requestAnimationFrame(() => { caseEl.style.opacity = ''; caseEl.classList.add('in'); }));
+  }
+  function goCase(card){
+    if (page() === 'case' || body.classList.contains('intro')) return;
+    clearNav(); stop(); body.classList.add('paused'); setNavOn('Projects');
+    const img = card && card.querySelector('.ph img');
+    if (!img || isMobile() || page() !== 'projects') { leaveCurrent(450, () => { scrollTo(0,0); openCase(true); }); return; }
+    const r = img.getBoundingClientRect();
+    const fly = Object.assign(document.createElement('img'), {src: img.currentSrc || img.src, className: 'cs-fly', alt: ''});
+    Object.assign(fly.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+    body.append(fly);
+    logo.classList.add('mono');
+    body.classList.remove('plp-in','logo-open');
+    plp.classList.add('leaving');                                   // everything else on Projects fades away
+    void fly.offsetWidth;
+    Object.assign(fly.style, {left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px'});
+    navT.push(setTimeout(() => {
+      scrollTo(0,0);
+      plp.classList.remove('in','leaving');
+      body.classList.remove('projects','scrolled');
+      openCase(false);                                              // the hero underneath is the same photo, so the swap is invisible
+      requestAnimationFrame(() => requestAnimationFrame(() => fly.remove()));
+    }, 950));
   }
   let leaving = false;
   function goHome(){
@@ -1208,11 +1392,59 @@ body.menu-lock{overflow:hidden}
   cPop.addEventListener('click', e => { if (e.target === cPop || e.target.closest('#cpX')) closePop(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
+  /* ---------- Case study: header, back link, marquees ---------- */
+  const csHero = caseEl.querySelector('.cs-hero');
+  function csScroll(){
+    if (page() !== 'case') return;
+    body.classList.toggle('cs-solid', csHero.getBoundingClientRect().bottom <= (isMobile() ? 64 : 80));
+  }
+  addEventListener('resize', csScroll);
+  grid.addEventListener('click', e => { const card = e.target.closest('.card.has-cs'); if (card) goCase(card); });
+  $('#csBack').addEventListener('click', e => { e.preventDefault(); goProjects(); });
+
+  // Marquee: always drifting left. Drag (mouse or finger) or swipe a trackpad sideways to scrub it;
+  // pressing and holding pauses it, and it carries on from wherever it was let go.
+  function marquee(el, speed, start){
+    const track = el.querySelector('.mq-track');
+    const set = [...track.children];
+    for (let i = 0; i < 3; i++) set.forEach(n => track.append(n.cloneNode(true)));   // enough copies to loop seamlessly
+    let setW = 0, x = start, held = false, lastX = 0, prev = performance.now();
+    const measure = () => { setW = track.children[set.length].offsetLeft - track.children[0].offsetLeft; };
+    const wrap = () => { if (!setW) return; while (x <= -setW) x += setW; while (x > 0) x -= setW; };
+    const tick = now => {
+      const dt = Math.min(64, now - prev) / 1000; prev = now;
+      if (page() === 'case') {
+        if (!setW) measure();
+        if (!held) x -= speed * dt;
+        wrap();
+        track.style.transform = `translate3d(${x}px,0,0)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    addEventListener('resize', () => { setW = 0; });
+    el.addEventListener('pointerdown', e => {
+      held = true; lastX = e.clientX; el.classList.add('drag');
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    el.addEventListener('pointermove', e => { if (!held) return; x += e.clientX - lastX; lastX = e.clientX; wrap(); });
+    const release = () => { held = false; el.classList.remove('drag'); };
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
+    el.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;           // vertical scrolling still scrolls the page
+      e.preventDefault(); x -= e.deltaX; wrap();
+    }, {passive:false});
+  }
+  marquee(caseEl.querySelector('.mq.runway'), 40, -72);
+  marquee(caseEl.querySelector('.mq.press'), 40, 0);
+
   // Footer is shared with the Information and Clients pages
   { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); info.append(f); }
   { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); cBody.append(f); }
+  { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); $('#csBody').append(f); }
 
-  addEventListener('scroll', () => { body.classList.toggle('scrolled', scrollY > 20); infoScroll(); ccScroll(); }, {passive:true});
+  addEventListener('scroll', () => { body.classList.toggle('scrolled', scrollY > 20); infoScroll(); ccScroll(); csScroll(); }, {passive:true});
   document.querySelectorAll('[data-noop]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop(); else if (page() === 'home' && !body.classList.contains('intro')) { const i = cur; cur = -1; show(i); play(); }
