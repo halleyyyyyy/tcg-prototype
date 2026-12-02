@@ -405,6 +405,9 @@ body.touch #touchPage,body.terms #termsPage{display:block}
 .git-row{width:100%;display:grid;grid-template-columns:1fr;align-items:center;font-size:40px;line-height:44px;letter-spacing:-.8px}
 .git-row a{justify-self:start;transition:color .25s ease}   /* email stacks under the heading, as on mobile */
 .git-row a .em{font-family:Life,Georgia,serif;font-weight:400}
+/* page load: the logo travels up first, then the heading and email rise in once it has arrived (same motion as the Information title) */
+#touchPage.in .git-row h1{animation:heroIn .9s var(--ease) .85s backwards}
+#touchPage.in .git-row a{animation:heroIn .9s var(--ease) 1s backwards}
 @media (hover:hover){.git-row a:hover{color:var(--red)}}
 .lg{padding:153px 24px 96px}
 .lg-tabs{display:flex;flex-direction:column;align-items:flex-start;font-size:40px;line-height:44px;letter-spacing:-.8px;
