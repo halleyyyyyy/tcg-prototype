@@ -402,11 +402,10 @@ body.touch #touchPage,body.terms #termsPage{display:block}
 .git{min-height:100vh;display:flex;align-items:center;padding:0 24px}
 .git-row h1{font-size:inherit;line-height:inherit;letter-spacing:inherit}
 .lg h3{font-size:inherit}   /* section headings use the 14px body size */
-.git-row{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:40px;line-height:44px;letter-spacing:-.8px}
-.git-row a{grid-column:2/4;display:grid;grid-template-columns:subgrid;align-items:center;transition:color .25s ease}   /* arrow sits in the centre column, email right-aligned */
-.git-row a svg{width:36px;height:44px;transition:transform .35s var(--ease)}
+.git-row{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.git-row a{transition:color .25s ease}   /* email sits at the right margin */
 .git-row a .em{font-family:Life,Georgia,serif;font-weight:400;text-align:right}
-@media (hover:hover){.git-row a:hover{color:var(--red)}.git-row a:hover svg{transform:translateX(6px)}}
+@media (hover:hover){.git-row a:hover{color:var(--red)}}
 .lg{padding:153px 24px 96px}
 .lg-tabs{display:flex;flex-direction:column;align-items:flex-start;font-size:40px;line-height:44px;letter-spacing:-.8px;
   position:sticky;top:153px;z-index:2}   /* stays put while the text scrolls; leaves with the footer */
@@ -589,7 +588,6 @@ body.touch #touchPage,body.terms #termsPage{display:block}
   body.touch:not(.menu-open) .burger,body.terms:not(.menu-open) .burger{color:var(--ink)}
   .git-row{grid-template-columns:1fr;font-size:24px;line-height:26.4px;letter-spacing:-.72px}
   .git-row a{grid-column:1;width:auto;margin:0;display:block}
-  .git-row a svg{display:none}
   .git-row a .em{text-align:left;letter-spacing:-.48px}
   .lg{padding:74px 24px 48px}
   .lg-tabs{font-size:18px;line-height:21.6px;letter-spacing:-.36px;gap:4px;position:static}   /* pinned on desktop only */
@@ -939,8 +937,8 @@ body.touch #touchPage,body.terms #termsPage{display:block}
 <main class="xpage" id="touchPage">
   <section class="git">
     <div class="git-row">
-      <h1>All Project Enquiries</h1>
-      <a href="mailto:info@thecarpoolgroup.com"><svg viewBox="0 0 36 44" fill="currentColor" aria-hidden="true"><path d="M0 19.761H29.654L26.501 23.038L22.086 27.543L24.49 30L36 18L24.49 6L22.086 8.457L26.501 12.963L29.654 16.239L0 16.239V19.761Z"/></svg><span class="em">info@thecarpoolgroup.com</span></a>
+      <h1>All Project Enquiries:</h1>
+      <a href="mailto:info@thecarpoolgroup.com"><span class="em">info@thecarpoolgroup.com</span></a>
     </div>
   </section>
 </main>
