@@ -388,6 +388,39 @@ body.case .spage{display:block}
 .mq.press img{flex:none;width:calc(240px*var(--ps));height:calc(var(--h)*var(--ps));object-fit:contain}
 .mq.press img.n{width:calc(49px*var(--ps))}
 
+/* ---------- Get In Touch + Legal (white pages with the standard header) ---------- */
+body.touch,body.terms{overflow:auto}
+body.touch .hero,body.terms .hero{opacity:0;pointer-events:none}
+body.touch .logo-wrap,body.terms .logo-wrap{transform:translateY(0);color:var(--ink)}
+body.touch .nav,body.terms .nav,body.touch .contact,body.terms .contact{color:var(--ink)}
+body.touch .contact{color:var(--red)}
+body.touch.scrolled .head-bg,body.terms.scrolled .head-bg{opacity:1}
+.xpage{display:none;position:relative;background:#fff;opacity:0;transition:opacity .5s ease}
+body.touch #touchPage,body.terms #termsPage{display:block}
+.xpage.in{opacity:1}
+.xpage.leaving{opacity:0;transition:opacity .4s ease}
+.git{min-height:100vh;display:flex;align-items:center;padding:0 24px}
+.git-row h1{font-size:inherit;line-height:inherit;letter-spacing:inherit}
+.lg h3{font-size:inherit}   /* section headings use the 14px body size */
+.git-row{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.git-row a{grid-column:2/4;display:grid;grid-template-columns:subgrid;align-items:center;transition:color .25s ease}   /* arrow sits in the centre column, email right-aligned */
+.git-row a svg{width:36px;height:44px;transition:transform .35s var(--ease)}
+.git-row a .em{font-family:Life,Georgia,serif;font-weight:400;text-align:right}
+@media (hover:hover){.git-row a:hover{color:var(--red)}.git-row a:hover svg{transform:translateX(6px)}}
+.lg{padding:153px 24px 96px}
+.lg-tabs{display:flex;flex-direction:column;align-items:flex-start;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.lg-tabs a{transition:color .25s ease}
+.lg-tabs a.on{color:var(--red)}
+@media (hover:hover){.lg-tabs a:hover{color:var(--red)}}
+.lg-body{margin:141px 0 0 calc(61.6667vw - 24px);width:min(335px,calc(38.3333vw - 48px));display:flex;flex-direction:column;gap:48px;transition:opacity .3s ease}
+.lg-body.swap{opacity:0}
+.lg-body section{display:flex;flex-direction:column;gap:8px;line-height:18px;letter-spacing:-.14px}
+.lg-body p{font-family:Life,Georgia,serif;font-weight:400}
+.lg-body p+p{margin-top:1px}
+.lg-body a{color:var(--red);text-decoration:underline;text-underline-offset:2px;transition:color .25s ease}
+@media (hover:hover){.lg-body a:hover{color:var(--ink)}}
+.lg-body h2{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+
 /* ---------- Mobile-only pieces (hidden on desktop) ---------- */
 .burger,.menu,.mhead,.mlist{display:none}
 
@@ -551,6 +584,16 @@ body.case .spage{display:block}
   .mq.runway .cs-ph{width:160px}
   .mq.press{--ps:.4938}
 
+  /* Get In Touch + Legal */
+  body.touch:not(.menu-open) .burger,body.terms:not(.menu-open) .burger{color:var(--ink)}
+  .git-row{grid-template-columns:1fr;font-size:24px;line-height:26.4px;letter-spacing:-.72px}
+  .git-row a{grid-column:1;width:auto;margin:0;display:block}
+  .git-row a svg{display:none}
+  .git-row a .em{text-align:left;letter-spacing:-.48px}
+  .lg{padding:74px 24px 48px}
+  .lg-tabs{font-size:18px;line-height:21.6px;letter-spacing:-.36px;gap:4px}
+  .lg-body{margin:48px 0 0;width:auto}
+
   /* Hide-on-scroll header: mobile timings */
   body .logo-wrap{transition:transform .9s var(--ease-io),color .5s ease,translate .45s var(--ease)}
   body .burger{transition:color .5s ease,opacity .8s ease,translate .45s var(--ease)}
@@ -651,7 +694,7 @@ body.case .spage{display:block}
     <a href="#" data-f="Social Campaign">Social Campaign</a>
   </div>
 </nav>
-<a class="contact ui" href="#" data-noop>Get In Touch</a>
+<a class="contact ui" href="#contact" data-go="touch">Get In Touch</a>
 
 <button class="burger ui" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
 <div class="menu" id="menu" aria-hidden="true">
@@ -661,7 +704,7 @@ body.case .spage{display:block}
     <a href="#clients" id="mToClients">Clients + Collaborators</a>
   </div>
   <div class="menu-foot">
-    <a href="#" class="serif" data-noop>Get In Touch</a>
+    <a href="#contact" class="serif" data-go="touch">Get In Touch</a>
     <svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h16.5M11.5 1l5 5-5 5"/></svg>
     <a href="#" data-noop>info@thecarpoolgroup.com</a>
   </div>
@@ -710,7 +753,7 @@ body.case .spage{display:block}
   <footer class="foot">
     <span class="logo" id="footLogo"></span>
     <p class="blurb">The Carpool Group strategically connects visionary, Vogue-recognized emerging designers with established brands seeking culturally relevant, long-term partnerships.</p>
-    <div class="legal"><span>© 2026 The Carpool Group</span><a href="#" data-noop>Privacy Policy</a><a href="#" data-noop>Terms of Use</a><a href="#" data-noop>Site By Human</a></div>
+    <div class="legal"><span>© 2026 The Carpool Group</span><a href="#privacy" data-go="terms" data-tab="1">Privacy Policy</a><a href="#terms" data-go="terms" data-tab="0">Terms of Use</a><a href="#" data-noop>Site By Human</a></div>
     <div class="links"><a href="#" data-noop>Project Enquiries</a><br><a href="#" data-noop>Instagram</a></div>
     <div class="links2"><a href="#" data-noop>info@thecarpoolgroup.com</a><br><a href="#" data-noop>@thecarpoolgroup</a></div>
     <img class="car" src="assets/img/car.svg" alt="">
@@ -727,7 +770,7 @@ body.case .spage{display:block}
       <span class="s-hint" aria-hidden="true"><svg viewBox="0 0 13.19 15" fill="currentColor" stroke="currentColor"><path d="M0.5 6.087H10.385L9.334 7.179L7.862 8.681L8.663 9.5L12.5 5.5L8.663 1.5L7.862 2.319L9.334 3.821L10.385 4.913L0.5 4.913V6.087Z"/></svg></span>
       <div class="i-cta" id="iCta">
         <p>Ready to hop in?</p>
-        <a href="#" data-noop>Get In Touch <svg viewBox="0 0 13.19 15" fill="currentColor" stroke="currentColor"><path d="M0.5 6.087H10.385L9.334 7.179L7.862 8.681L8.663 9.5L12.5 5.5L8.663 1.5L7.862 2.319L9.334 3.821L10.385 4.913L0.5 4.913V6.087Z"/></svg></a>
+        <a href="#contact" data-go="touch">Get In Touch <svg viewBox="0 0 13.19 15" fill="currentColor" stroke="currentColor"><path d="M0.5 6.087H10.385L9.334 7.179L7.862 8.681L8.663 9.5L12.5 5.5L8.663 1.5L7.862 2.319L9.334 3.821L10.385 4.913L0.5 4.913V6.087Z"/></svg></a>
       </div>
     </div>
 
@@ -890,6 +933,29 @@ body.case .spage{display:block}
     </div></section>
     <a class="cs-back" href="#projects" id="csBack"><svg viewBox="0 0 24 16" fill="currentColor"><path d="M24 9.174H4.231L6.333 11.358L9.276 14.362L7.673 16L0 8L7.673 0L9.276 1.638L6.333 4.642L4.231 6.826L24 6.826V9.174Z"/></svg>See All Projects</a>
   </div>
+</main>
+
+<main class="xpage" id="touchPage">
+  <section class="git">
+    <div class="git-row">
+      <h1>All Project Enquiries</h1>
+      <a href="mailto:info@thecarpoolgroup.com"><svg viewBox="0 0 36 44" fill="currentColor" aria-hidden="true"><path d="M0 19.761H29.654L26.501 23.038L22.086 27.543L24.49 30L36 18L24.49 6L22.086 8.457L26.501 12.963L29.654 16.239L0 16.239V19.761Z"/></svg><span class="em">info@thecarpoolgroup.com</span></a>
+    </div>
+  </section>
+</main>
+
+<main class="xpage" id="termsPage">
+  <section class="lg">
+    <nav class="lg-tabs" aria-label="Legal"><a href="#terms" data-tab="0" class="on">Terms of Use,</a><a href="#privacy" data-tab="1">Privacy Policy</a></nav>
+    <div class="lg-body" id="lgBody">
+      <section><h3>Heading style</h3><p>This agreement applies as between you, the User of this Web Site and The Brand Identity, the owner(s) of this Web Site. Your agreement to comply with and be bound by these terms and conditions is deemed to occur upon your first use of the Web Site. If you do not agree to be bound by these terms and conditions, you should stop using the Web Site immediately. <a href="#" data-noop>Link Style.</a></p></section>
+      <section><h3>Definitions and Interpretation</h3><p>In this Agreement the following terms shall have the following meanings:</p><p>“Content” means any text, graphics, images, audio, video, software, data compilations and any other form of information capable of being stored in a computer that appears on or forms part of this Web Site; “The Brand Identity ” means The Brand Identity FZC, Business Centre, Sharjah Publishing City, Sharjah, United Arab Emirates; “Service” means collectively any online facilities, tools, services or information that The Brand Identity makes available through the Web Site either now or in the future; “System” means any online communications infrastructure that The Brand Identity makes available through the Web Site either now or in the future. This includes, but is not limited to, web-based email, message boards, live chat facilities and email links; “User” / “Users” means any third party that accesses the Web Site and is not employed by The Brand Identity and acting in the course of their employment; and “Web Site” means the website that you are currently using (www.the-brandidentity.com).</p></section>
+      <h2>Larger Heading style</h2>
+      <section><h3>Intellectual Property</h3><p>All Content included on the Web Site, unless uploaded by Users, including, but not limited to, text, graphics, logos, icons, images, sound clips, video clips, data compilations, page layout, underlying code and software is the property of The Brand Identity, our affiliates or other relevant third parties. By continuing to use the Web Site you acknowledge that such material is protected by applicable United Arab Emirates and International intellectual property and other relevant laws. You may not reproduce, copy, distribute, store or in any other fashion re-use material from the Web Site unless otherwise indicated on the Web Site or unless given express written permission to do so by The Brand Identity. Material from the Web Site may be re-used without written permission where any of the exceptions detailed in Chapter III of the Copyright Designs and Patents Act 1988 apply.</p></section>
+      <section><h3>Intellectual Property</h3><p>All Content included on the Web Site, unless uploaded by Users, including, but not limited to, text, graphics, logos, icons, images, sound clips, video clips, data compilations, page layout, underlying code and software is the property of The Brand Identity, our affiliates or other relevant third parties. By continuing to use the Web Site you acknowledge that such material is protected by applicable United Arab Emirates and International intellectual property and other relevant laws. You may not reproduce, copy, distribute, store or in any other fashion re-use material from the Web Site unless otherwise indicated on the Web Site or unless given express written permission to do so by The Brand Identity. Material from the Web Site may be re-used without written permission where any of the exceptions detailed in Chapter III of the Copyright Designs and Patents Act 1988 apply.</p></section>
+      <section><h3>Intellectual Property</h3><p>All Content included on the Web Site, unless uploaded by Users, including, but not limited to, text, graphics, logos, icons, images, sound clips, video clips, data compilations, page layout, underlying code and software is the property of The Brand Identity, our affiliates or other relevant third parties. By continuing to use the Web Site you acknowledge that such material is protected by applicable United Arab Emirates and International intellectual property and other relevant laws. You may not reproduce, copy, distribute, store or in any other fashion re-use material from the Web Site unless otherwise indicated on the Web Site or unless given express written permission to do so by The Brand Identity. Material from the Web Site may be re-used without written permission where any of the exceptions detailed in Chapter III of the Copyright Designs and Patents Act 1988 apply.</p></section>
+    </div>
+  </section>
 </main>
 
 <div class="c-pop" id="cPop" aria-hidden="true">
@@ -1128,8 +1194,8 @@ body.case .spage{display:block}
   /* ---------- 5. Page transition: Home -> Projects ---------- */
   let navT = [];
   const clearNav = () => { navT.forEach(clearTimeout); navT = []; };
-  const info = $('#info'), clients = $('#clients'), caseEl = $('#case');
-  const page = () => ['projects','info','clients','case'].find(p => body.classList.contains(p)) || 'home';
+  const info = $('#info'), clients = $('#clients'), caseEl = $('#case'), touchEl = $('#touchPage'), termsEl = $('#termsPage');
+  const page = () => ['projects','info','clients','case','touch','terms'].find(p => body.classList.contains(p)) || 'home';
   const setNavOn = p => { ['#toProjects','#toInfo','#toClients'].forEach(s => $(s).classList.toggle('on', s === '#to' + p)); };
   // Fade out whichever sub-page is showing, then hand over to the next one
   function leaveCurrent(delay, next){
@@ -1137,12 +1203,12 @@ body.case .spage{display:block}
     if (!isMobile()) logo.classList.add('mono');
     body.classList.remove('logo-open','plp-in');
     if (p === 'home') { next(); return; }
-    ({projects:plp, info, clients, case:caseEl})[p].classList.add('leaving');
+    ({projects:plp, info, clients, case:caseEl, touch:touchEl, terms:termsEl})[p].classList.add('leaving');
     closePop();
     navT.push(setTimeout(() => {
       scrollTo({top:0});
-      [plp, info, clients, caseEl].forEach(el => el.classList.remove('in','leaving'));
-      body.classList.remove('projects','info','info-solid','clients','cc-solid','case','cs-solid','cs-under','scrolled','nav-hidden');
+      [plp, info, clients, caseEl, touchEl, termsEl].forEach(el => el.classList.remove('in','leaving'));
+      body.classList.remove('projects','info','info-solid','clients','cc-solid','case','cs-solid','cs-under','touch','terms','scrolled','nav-hidden');
       body.style.removeProperty('--dim');
       next();
     }, delay));
@@ -1484,10 +1550,44 @@ body.case .spage{display:block}
   addEventListener('resize', sizeHead);
   sizeHead();
 
+  /* ---------- Get In Touch + Legal ---------- */
+  const lgBody = $('#lgBody'), lgTabs = [...document.querySelectorAll('.lg-tabs a')];
+  function setLegalTab(k){
+    lgTabs.forEach((a, j) => a.classList.toggle('on', j === k));
+  }
+  function goSimple(name, el, after){
+    if (body.classList.contains('intro')) return;
+    if (setMenu) setMenu(false);
+    if (page() === name) { after && after(); scrollTo({top:0, behavior:'smooth'}); return; }
+    clearNav(); stop(); body.classList.add('paused'); setNavOn(null);
+    leaveCurrent(450, () => {
+      scrollTo(0,0);
+      el.classList.remove('in');
+      after && after();
+      body.classList.add(name);
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+    });
+  }
+  // Any link marked data-go opens its page: Get In Touch (header, mobile menu, Information CTA) and the footer legal links
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-go]'); if (!a) return;
+    e.preventDefault();
+    if (a.dataset.go === 'touch') goSimple('touch', touchEl);
+    else goSimple('terms', termsEl, () => setLegalTab(+a.dataset.tab || 0));
+  });
+  // Terms of Use / Privacy Policy switch on the Legal page (both show the placeholder copy for now)
+  lgTabs.forEach((a, k) => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (a.classList.contains('on')) return;
+    lgBody.classList.add('swap');
+    setTimeout(() => { setLegalTab(k); lgBody.classList.remove('swap'); }, 300);
+  }));
+
   // Footer is shared with the Information and Clients pages
   { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); info.append(f); }
   { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); cBody.append(f); }
   { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); $('#csBody').append(f); }
+  [touchEl, termsEl].forEach(p => { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); p.append(f); });
 
   // Case study only: the header hides on scroll down and slides back in on scroll up. Ignores tiny movements, stays put near the top
   // of the page and while the mobile menu is open.
