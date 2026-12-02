@@ -61,7 +61,7 @@ body.projects .logo-wrap{transform:translateY(0);color:var(--ink)}
 .nav-row a{transition:opacity .25s ease,color .5s ease}
 @media (hover:hover){.nav-row:hover a{opacity:.45}.nav-row a:hover{opacity:1}}
 .nav-row a.on{color:var(--red)}
-body:not(.projects) .nav-row a.on{color:inherit}
+body:not(.projects):not(.info) .nav-row a.on{color:inherit}
 .filters{margin-top:10px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .5s ease,transform .5s var(--ease)}
 body.projects.plp-in .filters{opacity:1;transform:none;pointer-events:auto}
 .contact{position:fixed;right:24px;top:24px;z-index:50;color:#fff;transition:color .7s ease,opacity .6s}
@@ -152,6 +152,83 @@ body.projects .plp{display:block}
 .foot .links2{position:absolute;left:73.3333vw;bottom:22px;line-height:19px}
 .foot .car{position:absolute;right:24px;top:50%;width:84px;height:127px;transform:translateY(-50%)}
 @media (hover:hover){.foot a:hover{opacity:.6}}
+
+/* ---------- Information ---------- */
+body.info{overflow:auto}
+body.info .hero{opacity:0;pointer-events:none}
+body.info .logo-wrap{transform:translateY(0)}
+/* the scroll overlay also dims the header, as if it sits in the hero */
+body.info .logo-wrap,body.info .contact,body.info .nav{filter:brightness(calc(1 - var(--dim,0)*.74))}
+.ipage{display:none;position:relative;background:#fff;opacity:0;transition:opacity .6s ease}
+body.info .ipage{display:block}
+.ipage.in{opacity:1}
+.ipage.leaving{opacity:0;transition:opacity .4s ease}
+.i-hero{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.i-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;transform:scale(1.19);transform-origin:100% 50%}
+.i-hero>img.m{display:none}
+.i-hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.i-shade{position:absolute;inset:0;z-index:1;background:rgba(20,20,20,.8);mix-blend-mode:multiply;opacity:var(--dim,0);pointer-events:none}
+.i-title{position:absolute;z-index:2;left:24px;top:calc(50% - 22px);color:#fff;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.i-cta{position:absolute;z-index:2;left:0;right:0;top:calc(50% - 22px);display:flex;flex-direction:column;align-items:center;gap:24px;color:#fff;
+  opacity:var(--cta,0);transform:translateY(calc((1 - var(--cta,0))*14px));pointer-events:none}
+.i-cta.on{pointer-events:auto}
+.i-cta p{font-size:40px;line-height:44px;letter-spacing:-.8px}
+.i-cta a{display:flex;align-items:center;gap:8px;line-height:18px;letter-spacing:-.14px;transition:color .25s ease}
+.i-cta a svg{width:13px;height:15px}
+@media (hover:hover){.i-cta a:hover{color:var(--red)}}
+.i-col{position:relative;z-index:51;width:720px;max-width:100%;margin:0 auto;padding:0 24px 24px;background:#fff;display:flex;flex-direction:column;gap:24px}
+.i-end{height:100vh}
+.i-sec{display:flex;flex-direction:column;gap:48px;isolation:isolate}
+.i-sec>*{background:#fff}
+.i-head{position:sticky;top:0;z-index:5;padding:24px 0;margin-bottom:-24px;--hl:2px}
+.i-head::before{content:"";display:block;height:2px;background:var(--ink);margin-bottom:16px}
+.i-hrow{display:flex;justify-content:space-between;align-items:flex-start;line-height:18px;letter-spacing:-.14px}
+.i-hname{display:flex;gap:24px}
+.i-nm{display:flex;gap:8px}
+.i-plus{position:relative;width:18px;height:18px;margin:0 -4px 0 0;color:var(--ink)}
+.i-plus::before,.i-plus::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
+.i-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.i-head.open .i-plus::before{transform:translate(-50%,-50%) rotate(45deg)}
+.i-head.open .i-plus::after{transform:translate(-50%,-50%) rotate(135deg)}
+@media (hover:hover){.i-plus:hover{color:var(--red)}}
+/* Section jump menu: wipes down from under the header row, like the Additional Projects rows */
+.i-menu{position:absolute;left:0;right:0;top:calc(100% - 16px);background:#fff;padding-bottom:16px;
+  clip-path:inset(0 0 100% 0);transition:clip-path .32s var(--ease);pointer-events:none}
+.i-head.open .i-menu{clip-path:inset(0 0 -2px 0);pointer-events:auto}
+.i-menu a{display:flex;gap:24px;border-top:2px solid var(--ink);padding:12px 0;line-height:18px;letter-spacing:-.14px;
+  opacity:0;transform:translateY(-6px);transition:opacity .2s ease,transform .3s var(--ease),color .2s ease}
+.i-menu a:last-child{border-bottom:2px solid var(--ink)}
+.i-head.open .i-menu a{opacity:1;transform:none;transition-delay:calc(var(--n)*35ms + 60ms),calc(var(--n)*35ms + 60ms),0s}
+.i-menu a.on{color:var(--red)}
+@media (hover:hover){.i-menu a:hover{color:var(--red)}}
+.i-text{font-family:Life,Georgia,serif;font-weight:400;font-size:24px;line-height:26.4px;letter-spacing:-.48px}
+.i-text p+p{margin-top:26.4px}
+.i-fig{display:flex;flex-direction:column;gap:8px}
+.i-ph{position:relative;overflow:hidden;background:#eee}
+.i-ph img{width:100%;height:100%;object-fit:cover}
+.i-ph img.crop{position:absolute;max-width:none}
+.i-cap{display:flex;justify-content:space-between;gap:16px;font-family:Life,Georgia,serif;font-weight:400;line-height:18px;letter-spacing:-.14px}
+.i-two{display:flex;gap:24px;align-items:flex-start}
+.i-two>*{flex:1 1 0;min-width:0}
+.i-two .i-fig.tall .i-ph{aspect-ratio:3/4}
+.i-small{display:flex;justify-content:flex-end}
+.i-small .i-ph{width:162px;height:244px;background:none}
+.i-offer{display:flex;flex-direction:column;gap:8px}
+.i-h3{font-size:24px;line-height:26.4px;letter-spacing:-.72px}
+.i-h3+.i-text{margin-top:0}
+.i-ex{padding-left:336px;display:flex;flex-direction:column;gap:8px}
+.i-ex .i-ph{width:336px}
+.i-ex p{font-family:Life,Georgia,serif;font-weight:400;line-height:18px;letter-spacing:-.14px}
+.i-ex b{font-family:Folio,sans-serif;font-weight:700}
+.i-ex b:first-child{margin-right:28px}
+.i-how{display:flex;gap:24px;align-items:center}
+.i-how.top{align-items:flex-start}
+.i-how img{flex:none;width:80px;height:80px;object-fit:contain;object-position:50% 0}
+.i-how .i-h3{display:flex;gap:24px}
+.i-link{display:flex;align-items:center;gap:16px;font-size:24px;line-height:26.4px;letter-spacing:-.72px;align-self:flex-start;transition:color .25s ease}
+.i-link svg{flex:none;width:24px;height:16px;transition:transform .35s var(--ease)}
+@media (hover:hover){.i-link:hover{color:var(--red)}.i-link:hover svg{transform:translateX(4px)}}
+.m-only{display:none}
 
 /* ---------- Mobile-only pieces (hidden on desktop) ---------- */
 .burger,.menu,.mhead,.mlist{display:none}
@@ -258,6 +335,31 @@ body.projects .plp{display:block}
   .foot .logo .w-the,.foot .logo .w-car{margin-right:calc(var(--u)*15.06)}
   .foot .car{grid-column:1;grid-row:4;width:55px;height:84px;transform:none}
   .foot .legal{grid-column:2;grid-row:4;flex-direction:column;gap:8px}
+
+  /* Information */
+  body.info .logo-wrap,body.info .burger{filter:none}
+  .i-hero>img.d{display:none}
+  .i-hero>img.m{display:block;object-position:36% 52%;transform:scale(1.89);transform-origin:36% 52%}
+  .i-shade,.i-cta{display:none}
+  .i-title{font-size:24px;line-height:26.4px;letter-spacing:-.72px;top:calc(50vh - 71px);top:calc(50svh - 71px)}
+  .i-col{width:auto;margin-top:-116px;z-index:2}
+  /* once the content reaches the top, the header turns solid so the menu stays reachable */
+  body.info.info-solid:not(.menu-open) .head-bg{opacity:1}
+  body.info.info-solid:not(.menu-open) .logo-wrap,body.info.info-solid:not(.menu-open) .burger{color:var(--ink)}
+  .i-head{top:40px}
+  .i-text{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+  .i-text p+p{margin-top:21.6px}
+  .i-h3,.i-link{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+  .i-two{flex-direction:column;gap:48px}
+  .i-two>*{flex:none;width:100%}
+  .i-two .i-fig.tall .i-ph{aspect-ratio:auto;height:440px}
+  .i-ex{padding-left:0}
+  .i-ex .i-ph{width:100%}
+  .i-how,.i-how.top{align-items:flex-start}
+  .i-how img{width:68px;height:68px}
+  .i-how .i-h3 span:first-child{display:none}
+  .m-only{display:inline}
+  .d-only{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -303,7 +405,7 @@ body.projects .plp{display:block}
 <nav class="nav ui" id="nav">
   <div class="nav-row">
     <a href="#projects" class="on" id="toProjects">Projects,</a>
-    <a href="#" data-noop>Information,</a>
+    <a href="#info" id="toInfo">Information,</a>
     <a href="#" data-noop>Clients + Collaborators</a>
   </div>
   <div class="nav-row filters" id="filters">
@@ -321,7 +423,7 @@ body.projects .plp{display:block}
 <div class="menu" id="menu" aria-hidden="true">
   <div class="menu-links">
     <a href="#projects" id="mToProjects">Projects,</a>
-    <a href="#" data-noop>Information,</a>
+    <a href="#info" id="mToInfo">Information,</a>
     <a href="#" data-noop>Clients + Collaborators</a>
   </div>
   <div class="menu-foot">
@@ -377,6 +479,98 @@ body.projects .plp{display:block}
     <div class="links2"><a href="#" data-noop>info@thecarpoolgroup.com</a><br><a href="#" data-noop>@thecarpoolgroup</a></div>
     <img class="car" src="assets/img/car.svg" alt="">
   </footer>
+</main>
+
+<main class="ipage" id="info">
+  <div class="i-stage">
+    <div class="i-hero">
+      <img class="d" src="assets/img/info/hero.jpg" alt="" loading="lazy">
+      <img class="m" src="assets/img/info/hero-m.jpg" alt="" loading="lazy">
+      <div class="i-shade"></div>
+      <h1 class="i-title">Information</h1>
+      <div class="i-cta" id="iCta">
+        <p>Ready to hop in?</p>
+        <a href="#" data-noop>Get In Touch <svg viewBox="0 0 13.19 15" fill="currentColor" stroke="currentColor"><path d="M0.5 6.087H10.385L9.334 7.179L7.862 8.681L8.663 9.5L12.5 5.5L8.663 1.5L7.862 2.319L9.334 3.821L10.385 4.913L0.5 4.913V6.087Z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="i-col" id="iCol">
+      <section class="i-sec" data-name="Who We Are / What We Do">
+        <div class="i-text"><p>The Carpool Group strategically connects visionary, Vogue-recognized emerging designers with established brands seeking culturally relevant, long-term partnerships.</p></div>
+        <figure class="i-fig">
+          <div class="i-ph" style="aspect-ratio:672/840"><img src="assets/img/info/ring.jpg" alt="" loading="lazy"></div>
+          <figcaption class="i-cap"><span>The Carpool Group class ring</span><span>May 2025</span></figcaption>
+        </figure>
+        <div class="i-text"><p>Through strategic representation, cross-industry collaborations, runway and experiential integrations, we create press-worthy moments that deepen brand narratives, spark cultural conversation, and deliver measurable impact across both traditional and digital media. We shape the future of fashion by connecting some of the most visionary designers of our times with innovative, unique opportunities that authentically resonate with forward-thinking consumers.</p></div>
+        <div class="i-two">
+          <figure class="i-fig">
+            <div class="i-ph" style="aspect-ratio:323/431"><img class="crop" src="assets/img/info/adidas.jpg" alt="" loading="lazy" style="width:182.53%;height:106.11%;left:-57.53%;top:-5%"></div>
+            <figcaption class="i-cap"><span>Gabe Gordon x Adidas backstage</span><span>May 2025</span></figcaption>
+          </figure>
+          <div class="i-small"><div class="i-ph"><img class="crop" src="assets/img/info/small.jpg" alt="" loading="lazy" style="width:234.78%;height:155%;left:-66.81%;top:-27.5%"></div></div>
+        </div>
+      </section>
+
+      <section class="i-sec" data-name="What We Offer">
+        <div class="i-offer">
+          <div><h3 class="i-h3">Product Collaborations</h3><div class="i-text"><p>A co-designed or co-branded product that tells a story neither brand could tell alone. Limited by nature with the option for commercial launch or gifting activations, built to travel across editorial and social.</p></div></div>
+          <div class="i-ex">
+            <div class="i-ph" style="aspect-ratio:1"><img src="assets/img/info/wwo1.jpg" alt="" loading="lazy"></div>
+            <p><b>Ex.</b><b>Coachella</b> called on The Carpool Group two years running to architect exclusive Ian Charms jewelry collections that gave the festival genuine fashion credibility.</p>
+          </div>
+        </div>
+        <div class="i-offer">
+          <div><h3 class="i-h3">Runway &amp; NY Fashion Week Integrations</h3><div class="i-text"><p>Your brand lives inside the show experience through product placement, sensory activations, gifting, and co-branded moments, with built-in coverage across Vogue, WWD, and other major outlets, and full visual immersion building brand awareness in a true VIP fashion environment.</p></div></div>
+          <div class="i-ex">
+            <div class="i-ph" style="aspect-ratio:336/252"><img src="assets/img/info/wwo2.jpg" alt="" loading="lazy"></div>
+            <p><b>Ex.</b><b>Docusign</b> co-presented Jane Wade's runway titled "The Merger" at NYFW; a show built around business culture that made a brand synonymous with agreements the conceptual heart of the season, with coverage in Elle, Fashionista, and more.</p>
+          </div>
+        </div>
+        <div class="i-offer">
+          <div><h3 class="i-h3">Campaigns &amp; Content</h3><div class="i-text"><p>A dedicated shoot or content series that puts your brand inside the designer's visual world, delivering editorial assets built for web, social positioned for feature-length press coverage.</p></div></div>
+          <div class="i-ex">
+            <div class="i-ph" style="aspect-ratio:336/229"><img class="crop" src="assets/img/info/wwo3.jpg" alt="" loading="lazy" style="width:100%;height:183.41%;left:0;top:0"></div>
+            <p><b>Ex.</b><b>Lyft &amp; Citibike</b> commissioned a full editorial campaign with Gabe Gordon through a shoot exploring sustainable creativity in-studio and the designer's authentic love for Citibike, built around Bike to Work Day, cast with industry models.</p>
+          </div>
+        </div>
+        <div class="i-offer">
+          <div><h3 class="i-h3">VIP &amp; Event Experiences</h3><div class="i-text"><p>Intimate activations built around the designer's network of celebrities, press and influencers to position your brand with strong creative direction and community. These can include dinners, product launches, and experiential moments that put your brand in the room to build relationships with key industry tastemakers.</p></div></div>
+          <div class="i-ex">
+            <div class="i-ph" style="aspect-ratio:336/448"><img class="crop" src="assets/img/info/wwo4.jpg" alt="" loading="lazy" style="width:100%;height:110.57%;left:0;top:-5.28%"></div>
+            <p><b>Ex.</b><b>Meta</b> hosted an intimate jewelry workshop with Ian Charms at their West Hollywood Meta Labs store, inviting guests to craft alongside one of fashion's most coveted designers while experiencing Ray-Ban Meta glasses firsthand.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="i-sec" data-name="How We Do It">
+        <div class="i-how"><img src="assets/img/info/i-identify.svg" alt=""><div><h3 class="i-h3"><span>(01)</span><span>Identify</span></h3><div class="i-text"><p>We find the brand partners with the vision and cultural equity to align authentically with our designers.</p></div></div></div>
+        <div class="i-how"><img src="assets/img/info/i-build.svg" alt=""><div><h3 class="i-h3"><span>(02)</span><span>Build</span></h3><div class="i-text"><p>We design a partnership framework tailored to both brands; one that creates energy, not just exposure.</p></div></div></div>
+        <div class="i-how top"><img src="assets/img/info/i-create.svg" alt=""><div><h3 class="i-h3"><span>(03)</span><span>Create</span></h3><div class="i-text"><p>We build the visual world with designers. Creative direction, production, and documentation<span class="m-only">, all handled on our side</span>.</p></div></div></div>
+        <div class="i-how top"><img src="assets/img/info/i-amplify.svg" alt=""><div><h3 class="i-h3"><span>(04)</span><span>Amplify</span></h3><div class="i-text"><p>We share it with our communities and watch the press, tastemakers, and audience take it from there.</p></div></div></div>
+      </section>
+
+      <section class="i-sec" data-name="Our Standards">
+        <div class="i-text">
+          <p>Our designers come with devoted communities, strong social fandoms, outsized earned media value, and the kind of authentic cultural cachet that traditional media spend can't manufacture.</p>
+          <p>When you partner through TCG, you're not buying an ad placement. You're buying into an ecosystem where a passionate, trend-forward audience is already paying close attention.</p>
+          <p>Each project functions as a mini-campaign, delivering editorial-quality content, IRL touch points, top-tier press coverage, and VIP relationships that extend well beyond a single activation — with measurable impact across channels and an earned credibility that a traditional media buy simply can't replicate.</p>
+        </div>
+        <a class="i-link" href="#" data-noop><span><span class="d-only">Learn more about our collaborators</span><span class="m-only">Learn more about our designers</span></span><svg viewBox="0 0 24 16" fill="currentColor"><path d="M0 9.174H19.769L17.667 11.358L14.724 14.362L16.327 16L24 8L16.327 0L14.724 1.638L17.667 4.642L19.769 6.826L0 6.826V9.174Z"/></svg></a>
+        <div class="i-two">
+          <figure class="i-fig">
+            <div class="i-ph" style="aspect-ratio:1574/1265"><img src="assets/img/info/std1.jpg" alt="" loading="lazy"></div>
+            <figcaption class="i-cap"><span>Description lorem ipsum dolor sit amet</span><span>Date 2026</span></figcaption>
+          </figure>
+          <figure class="i-fig tall">
+            <div class="i-ph"><img src="assets/img/info/std2.jpg" alt="" loading="lazy"></div>
+            <figcaption class="i-cap"><span>Description lorem ipsum dolor sit amet</span><span>Date 2026</span></figcaption>
+          </figure>
+        </div>
+        <div class="i-ph" style="aspect-ratio:1574/1265"><img class="crop" src="assets/img/info/std3.jpg" alt="" loading="lazy" style="width:111.37%;height:191.93%;left:-6.61%;top:-53.08%"></div>
+      </section>
+    </div>
+    <div class="i-end"></div>
+  </div>
 </main>
 
 <script>
@@ -603,35 +797,63 @@ body.projects .plp{display:block}
   /* ---------- 5. Page transition: Home -> Projects ---------- */
   let navT = [];
   const clearNav = () => { navT.forEach(clearTimeout); navT = []; };
+  const info = $('#info');
+  const page = () => body.classList.contains('projects') ? 'projects' : body.classList.contains('info') ? 'info' : 'home';
+  const setNavOn = p => { ['#toProjects','#toInfo'].forEach(s => $(s).classList.toggle('on', s === '#to' + p)); };
+  // Fade out whichever sub-page is showing, then hand over to the next one
+  function leaveCurrent(delay, next){
+    const p = page();
+    if (!isMobile()) logo.classList.add('mono');
+    body.classList.remove('logo-open','plp-in');
+    if (p === 'home') { next(); return; }
+    (p === 'projects' ? plp : info).classList.add('leaving');
+    navT.push(setTimeout(() => {
+      scrollTo({top:0});
+      plp.classList.remove('in','leaving'); info.classList.remove('in','leaving');
+      body.classList.remove('projects','info','info-solid','scrolled');
+      body.style.removeProperty('--dim');
+      next();
+    }, delay));
+  }
   function goProjects(){
-    if (body.classList.contains('projects') || body.classList.contains('intro')) return;
-    clearNav(); stop(); body.classList.add('paused');
-    scrollTo(0,0);
-    plp.classList.remove('in');
-    body.classList.add('projects');                     // white, monogram slides up, nav goes dark
-    navT.push(setTimeout(() => body.classList.add('plp-in'), 650));
-    navT.push(setTimeout(() => plp.classList.add('in'), 850));
+    if (page() === 'projects' || body.classList.contains('intro')) return;
+    clearNav(); stop(); body.classList.add('paused'); setNavOn('Projects');
+    leaveCurrent(450, () => {
+      scrollTo(0,0);
+      plp.classList.remove('in');
+      body.classList.add('projects');                     // white, monogram slides up, nav goes dark
+      navT.push(setTimeout(() => body.classList.add('plp-in'), 650));
+      navT.push(setTimeout(() => plp.classList.add('in'), 850));
+    });
+  }
+  function goInfo(){
+    if (page() === 'info' || body.classList.contains('intro')) return;
+    clearNav(); stop(); body.classList.add('paused'); setNavOn('Info');
+    leaveCurrent(450, () => {
+      scrollTo(0,0);
+      info.classList.remove('in');
+      body.classList.add('info');                         // slideshow fades out over the Information hero
+      infoScroll();
+      requestAnimationFrame(() => requestAnimationFrame(() => info.classList.add('in')));
+    });
   }
   let leaving = false;
   function goHome(){
-    if (!body.classList.contains('projects') || leaving) return;
+    if (page() === 'home' || leaving) return;
     leaving = true;
     clearNav();
-    // Step 1: close the logo back to the monogram (nav slides back), fade the listing out
+    // close the logo back to the monogram (nav slides back) and fade the page out,
+    // then drop the monogram to center and bring the slideshow back
     const mob = isMobile();
-    if (!mob) logo.classList.add('mono');
-    body.classList.remove('logo-open','plp-in');
-    plp.classList.add('leaving');
-    // Step 2: once the monogram has closed, drop it to center and bring the slideshow back
-    navT.push(setTimeout(() => {
-      scrollTo({top:0});
-      plp.classList.remove('in','leaving');
-      body.classList.remove('projects','paused','scrolled');
+    leaveCurrent(mob ? 450 : 800, () => {
+      setNavOn('Projects');
+      body.classList.remove('paused');
       const i = cur; cur = -1; show(i); play();
-    }, mob ? 450 : 800));
+    });
     navT.push(setTimeout(() => { leaving = false; }, mob ? 900 : 1900));
   }
   $('#toProjects').addEventListener('click', e => { e.preventDefault(); goProjects(); });
+  $('#toInfo').addEventListener('click', e => { e.preventDefault(); goInfo(); });
   $('#logoWrap').addEventListener('click', e => { e.preventDefault(); if (body.classList.contains('menu-open')) { setMenu(false); } goHome(); });
 
   /* ---------- Mobile menu ---------- */
@@ -646,6 +868,10 @@ body.projects .plp{display:block}
     e.preventDefault(); setMenu(false);
     if (body.classList.contains('projects')) scrollTo({top:0, behavior:'smooth'}); else goProjects();
   });
+  $('#mToInfo').addEventListener('click', e => {
+    e.preventDefault(); setMenu(false);
+    if (page() === 'info') scrollTo({top:0, behavior:'smooth'}); else goInfo();
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   // Crossing the breakpoint: put the logo in the right state for that layout
   mq.addEventListener('change', () => {
@@ -656,18 +882,74 @@ body.projects .plp{display:block}
   /* ---------- 6. Hover monogram -> full logo (on Projects) ---------- */
   const logoWrap = $('#logoWrap');
   logoWrap.addEventListener('pointerenter', e => {
-    if (!body.classList.contains('projects') || leaving || isMobile() || e.pointerType === 'touch') return;
+    if (page() === 'home' || leaving || isMobile() || e.pointerType === 'touch') return;
     logo.classList.remove('mono'); body.classList.add('logo-open');
   });
   logoWrap.addEventListener('pointerleave', e => {
-    if (!body.classList.contains('projects') || leaving || isMobile() || e.pointerType === 'touch') return;
+    if (page() === 'home' || leaving || isMobile() || e.pointerType === 'touch') return;
     logo.classList.add('mono'); body.classList.remove('logo-open');
   });
 
-  addEventListener('scroll', () => body.classList.toggle('scrolled', scrollY > 20), {passive:true});
+  /* ---------- Information: scroll overlay, CTA reveal, section menu ---------- */
+  const iCol = $('#iCol'), iCta = $('#iCta');
+  const clamp = v => Math.min(1, Math.max(0, v));
+  function infoScroll(){
+    if (page() !== 'info') return;
+    const vh = innerHeight, r = iCol.getBoundingClientRect();
+    if (isMobile()) {
+      body.style.setProperty('--dim', 0);
+      body.classList.toggle('info-solid', r.top <= 64 && r.bottom > 64);
+    } else {
+      // darken as the content rises over the hero; lift it again as the content scrolls away
+      const inP = clamp((vh - r.top) / (vh * .5));
+      const outP = clamp((vh - r.bottom) / (vh * .6));
+      body.style.setProperty('--dim', (inP * (1 - outP)).toFixed(3));
+      const cta = clamp((vh * .62 - r.bottom) / (vh * .3));
+      iCta.style.setProperty('--cta', cta.toFixed(3));
+      iCta.classList.toggle('on', cta > .5);
+    }
+  }
+  addEventListener('resize', infoScroll);
+
+  // Section headers: number, name and a + that opens a jump menu
+  const secs = [...document.querySelectorAll('.i-sec')];
+  const num = k => `(${String(k + 1).padStart(2, '0')})`;
+  const nameHTML = n => '<span class="i-nm">' + n.split(' / ').map(x => `<span>${x}</span>`).join('<span>/</span>') + '</span>';
+  secs.forEach((sec, k) => {
+    sec.insertAdjacentHTML('afterbegin', `
+      <div class="i-head">
+        <div class="i-hrow"><span class="i-hname"><span>${num(k)}</span>${nameHTML(sec.dataset.name)}</span>
+          <button class="i-plus" aria-label="Jump to a section" aria-expanded="false"></button></div>
+        <nav class="i-menu">${secs.map((s, j) => `<a href="#" data-j="${j}" style="--n:${j}" class="${j === k ? 'on' : ''}"><span>${num(j)}</span>${nameHTML(s.dataset.name)}</a>`).join('')}</nav>
+      </div>`);
+  });
+  const heads = [...document.querySelectorAll('.i-head')];
+  const closeMenus = except => heads.forEach(h => { if (h !== except) { h.classList.remove('open'); h.querySelector('.i-plus').setAttribute('aria-expanded', false); } });
+  heads.forEach(h => {
+    const btn = h.querySelector('.i-plus');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !h.classList.contains('open');
+      closeMenus(h); h.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    });
+    h.querySelectorAll('.i-menu a').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      closeMenus();
+      const target = secs[+a.dataset.j];
+      const stick = parseFloat(getComputedStyle(h).top) || 0;     // header sticks at 0 (desktop) or under the mobile bar
+      scrollTo({top: target.getBoundingClientRect().top + scrollY - stick + 1, behavior:'smooth'});
+    }));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.i-head')) closeMenus(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
+  // Footer is shared with the Information page
+  { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); info.append(f); }
+
+  addEventListener('scroll', () => { body.classList.toggle('scrolled', scrollY > 20); infoScroll(); }, {passive:true});
   document.querySelectorAll('[data-noop]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop(); else if (!body.classList.contains('projects') && !body.classList.contains('intro')) { const i = cur; cur = -1; show(i); play(); }
+    if (document.hidden) stop(); else if (page() === 'home' && !body.classList.contains('intro')) { const i = cur; cur = -1; show(i); play(); }
   });
 
   // Preload slide images, then start
