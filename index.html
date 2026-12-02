@@ -276,7 +276,7 @@ body.scrolled .s-hint{opacity:0}
    Uses an animation that only holds its start state, so the title's own opacity (mobile CTA swap) still works afterwards. */
 @keyframes heroIn{from{opacity:0;translate:0 24px}}
 .ipage.in .i-title,.cpage.in .c-title{animation:heroIn .9s var(--ease) .55s backwards}
-.ipage.in .s-hint,.cpage.in .s-hint{animation:heroIn .9s var(--ease) .8s backwards}
+.ipage.in .s-hint,.cpage.in .s-hint,.spage.in .s-hint{animation:heroIn .9s var(--ease) .8s backwards}
 .c-body{position:relative;background:#fff;padding-top:24px}
 .c-intro{padding:0 24px;font-family:Life,Georgia,serif;font-weight:400;font-size:40px;line-height:44px;letter-spacing:-.8px}
 /* Designers / Partners: sits under the intro, then locks under the main nav (same row as the Projects filters) */
@@ -327,7 +327,8 @@ body.case.cs-solid .logo-wrap,body.case.cs-solid .nav,body.case.cs-solid .contac
 .spage{display:none;position:relative;background:#fff;transition:opacity .45s ease}
 body.case .spage{display:block}
 .spage.leaving{opacity:0}
-.cs-hero{position:relative;height:100vh;overflow:hidden;background:#111}
+/* hero stays fixed while the white content scrolls up over it */
+.cs-hero{position:sticky;top:0;height:100vh;overflow:hidden;background:#111}
 .cs-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cs-title{position:absolute;left:24px;right:24px;top:calc(50% - 44px);display:grid;grid-template-columns:1fr 1fr;column-gap:24px;color:#fff;font-size:40px;line-height:44px;letter-spacing:-.8px}
 .cs-title>span:nth-child(even){text-align:right}
@@ -336,7 +337,7 @@ body.case .spage{display:block}
 .spage.in .cs-title{animation:heroIn .9s var(--ease) .3s backwards}
 /* the card photo that grows into the hero when opened from Projects */
 .cs-fly{position:fixed;z-index:49;object-fit:cover;pointer-events:none;transition:left .9s var(--ease),top .9s var(--ease),width .9s var(--ease),height .9s var(--ease)}
-.cs-body{display:flex;flex-direction:column;gap:96px;padding-top:24px}
+.cs-body{position:relative;display:flex;flex-direction:column;gap:96px;padding-top:24px;background:#fff}
 .cs-text{padding:0 24px;font-family:Life,Georgia,serif;font-weight:400;font-size:40px;line-height:44px;letter-spacing:-.8px}
 .cs-label{display:none}
 .cs-ph{position:relative;overflow:hidden;background:#eee}
@@ -548,6 +549,7 @@ body.case .spage{display:block}
   .c-title{font-size:24px;line-height:26.4px;letter-spacing:-.72px;top:calc(50vh - 13px);top:calc(50svh - 13px)}
   .c-body{margin-top:-116px}
   .s-hint{bottom:140px}   /* sits above the content that peeks up from the bottom */
+  .cs-hero .s-hint{bottom:24px}   /* the case study has no peeking content */
   .c-intro{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
   .c-sub{top:40px;padding:24px}
   .c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -811,6 +813,7 @@ body.case .spage{display:block}
   <div class="cs-hero">
     <img src="assets/img/02-nothing.jpg" alt="Nothing Technology x Jane Wade, SS26 runway">
     <h1 class="cs-title d"><span>Nothing Technology</span><span>SS26</span><span class="x"><span>x</span><span>Jane Wade</span></span><span>Runway</span></h1>
+    <span class="s-hint" aria-hidden="true"><svg viewBox="0 0 13.19 15" fill="currentColor" stroke="currentColor"><path d="M0.5 6.087H10.385L9.334 7.179L7.862 8.681L8.663 9.5L12.5 5.5L8.663 1.5L7.862 2.319L9.334 3.821L10.385 4.913L0.5 4.913V6.087Z"/></svg></span>
     <h1 class="cs-title m"><span><span>Nothing Technology</span><span class="x"><span>x</span><span>Jane/Wade</span></span></span><span>SS26 Runway</span></h1>
   </div>
   <div class="cs-body" id="csBody">
@@ -1411,10 +1414,10 @@ body.case .spage{display:block}
   addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 
   /* ---------- Case study: header, back link, marquees ---------- */
-  const csHero = caseEl.querySelector('.cs-hero');
+  const csHero = caseEl.querySelector('.cs-hero'), csBody = $('#csBody');
   function csScroll(){
     if (page() !== 'case') return;
-    body.classList.toggle('cs-solid', csHero.getBoundingClientRect().bottom <= (isMobile() ? 64 : 80));
+    body.classList.toggle('cs-solid', csBody.getBoundingClientRect().top <= (isMobile() ? 64 : 80));
   }
   addEventListener('resize', csScroll);
   grid.addEventListener('click', e => { const card = e.target.closest('.card.has-cs'); if (card) goCase(card); });
