@@ -233,8 +233,8 @@ body.info .ipage{display:block}
 .i-how img{flex:none;width:80px;height:80px;object-fit:contain;object-position:50% 0}
 .i-how .i-h3{display:flex;gap:24px}
 .i-link{display:flex;align-items:center;gap:16px;font-size:24px;line-height:26.4px;letter-spacing:-.72px;align-self:flex-start;transition:color .25s ease}
-.i-link svg{flex:none;width:24px;height:16px;transition:transform .35s var(--ease)}
-@media (hover:hover){.i-link:hover{color:var(--red)}.i-link:hover svg{transform:translateX(4px)}}
+.i-link svg{flex:none;width:24px;height:16px;transform:translateY(-.1em);transition:transform .35s var(--ease)}   /* lifted to sit optically centred on mixed-case text */
+@media (hover:hover){.i-link:hover{color:var(--red)}.i-link:hover svg{transform:translate(4px,-.1em)}}
 .m-only{display:none}
 
 /* ---------- Clients + Collaborators ---------- */
