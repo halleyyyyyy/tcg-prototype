@@ -186,16 +186,19 @@ body.info .ipage{display:block}
 .i-sec>*{background:#fff}
 .i-head{position:sticky;top:0;z-index:5;padding:24px 0;margin-bottom:-24px;--hl:2px}
 .i-head::before{content:"";display:block;height:2px;background:var(--ink);margin-bottom:16px}
-.i-hrow{display:flex;justify-content:space-between;align-items:flex-start;width:100%;padding:10px 0;margin:-10px 0;text-align:left;line-height:18px;letter-spacing:-.14px;cursor:pointer}
+.i-hrow{display:flex;justify-content:space-between;align-items:flex-start;width:100%;padding:10px 0;margin:-10px 0;text-align:left;line-height:18px;letter-spacing:-.14px;cursor:default}
+/* only the header pinned to the top is a menu: it gets the + and becomes clickable */
+.i-head.stuck .i-hrow{cursor:pointer}
 .i-hrow:focus:not(:focus-visible){outline:none}
 .i-hname{display:flex;gap:24px}
 .i-nm{display:flex;gap:8px}
-.i-plus{position:relative;flex:none;width:18px;height:18px;margin:0 -4px 0 0;color:var(--ink)}
+.i-plus{position:relative;flex:none;width:18px;height:18px;margin:0 -4px 0 0;color:var(--ink);opacity:0;transition:opacity .25s ease,color .2s ease}
+.i-head.stuck .i-plus{opacity:1}
 .i-plus::before,.i-plus::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
 .i-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
 .i-head.open .i-plus::before{transform:translate(-50%,-50%) rotate(45deg)}
 .i-head.open .i-plus::after{transform:translate(-50%,-50%) rotate(135deg)}
-@media (hover:hover){.i-hrow:hover .i-plus{color:var(--red)}}
+@media (hover:hover){.i-head.stuck .i-hrow:hover .i-plus{color:var(--red)}}
 /* Section jump menu: wipes down from under the header row, like the Additional Projects rows */
 .i-menu{position:absolute;left:0;right:0;top:calc(100% - 16px);background:#fff;padding-bottom:16px;
   clip-path:inset(0 -24px 100% -24px);transition:clip-path .32s var(--ease);pointer-events:none}
@@ -1067,8 +1070,24 @@ body.menu-lock{overflow:hidden}
       const outP = clamp((vh - r.bottom) / (vh * .6));
       body.style.setProperty('--dim', (inP * (1 - outP)).toFixed(3));
     }
+    pinHeads();
   }
   addEventListener('resize', infoScroll);
+  // A header counts as pinned while it sits at its sticky spot; only that one shows the + and opens the menu.
+  // If a header with its menu open gets pushed off by the next section, the menu closes.
+  function pinHeads(){
+    heads.forEach(h => {
+      const stick = parseFloat(getComputedStyle(h).top) || 0;
+      const top = h.getBoundingClientRect().top, secTop = h.parentElement.getBoundingClientRect().top;
+      const stuck = Math.abs(top - stick) < 1 && secTop <= stick + 1;
+      if (h.classList.contains('stuck') === stuck) return;
+      h.classList.toggle('stuck', stuck);
+      const btn = h.querySelector('.i-hrow');
+      btn.tabIndex = stuck ? 0 : -1;
+      btn.setAttribute('aria-disabled', !stuck);
+      if (!stuck && h.classList.contains('open')) { h.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+    });
+  }
 
   // Section headers: number, name and a + that opens a jump menu
   const secs = [...document.querySelectorAll('.i-sec')];
@@ -1086,8 +1105,10 @@ body.menu-lock{overflow:hidden}
   const closeMenus = except => heads.forEach(h => { if (h !== except) { h.classList.remove('open'); h.querySelector('.i-hrow').setAttribute('aria-expanded', false); } });
   heads.forEach(h => {
     const btn = h.querySelector('.i-hrow');
+    btn.tabIndex = -1; btn.setAttribute('aria-disabled', true);
     btn.addEventListener('click', e => {
       e.stopPropagation();
+      if (!h.classList.contains('stuck')) return;           // only the pinned header opens the menu
       const open = !h.classList.contains('open');
       closeMenus(h); h.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
     });
