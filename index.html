@@ -180,7 +180,9 @@ body.info .ipage{display:block}
 .i-end{height:100vh}
 /* content text lines up with the nav links and the column always covers them; on tablet widths it just centres */
 @media (max-width:1100px) and (min-width:768px){.i-col{margin:0 auto;width:min(684px,100%)}}
-.i-sec{display:flex;flex-direction:column;gap:48px;isolation:isolate}
+.i-sec{position:relative;display:flex;flex-direction:column;gap:48px;isolation:isolate}
+/* the section whose jump menu is open sits above the sections after it, so the menu stays on top while scrolling */
+.i-sec:has(.i-head.open){z-index:2}
 .i-sec>*{background:#fff}
 .i-head{position:sticky;top:0;z-index:5;padding:24px 0;margin-bottom:-24px;--hl:2px}
 .i-head::before{content:"";display:block;height:2px;background:var(--ink);margin-bottom:16px}
