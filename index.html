@@ -1130,7 +1130,6 @@ body.menu-lock{overflow:hidden}
   addEventListener('touchmove', hold, {passive:false});
   addEventListener('keydown', e => {
     if (!menuOpen() || e.target.closest('input,textarea')) return;
-    if (e.key === ' ' && e.target.closest('button,a')) return;            // Space still presses a focused button/link
     if ([' ','PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key)) e.preventDefault();
   });
 
