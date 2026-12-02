@@ -1122,6 +1122,17 @@ body.menu-lock{overflow:hidden}
   });
   document.addEventListener('click', e => { if (!e.target.closest('.i-head')) closeMenus(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+  // While the jump menu is open the page holds still (wheel, trackpad, touch and scroll keys).
+  // Blocking the input instead of hiding overflow avoids the page jumping sideways when a scrollbar disappears.
+  const menuOpen = () => heads.some(h => h.classList.contains('open'));
+  const hold = e => { if (menuOpen()) e.preventDefault(); };
+  addEventListener('wheel', hold, {passive:false});
+  addEventListener('touchmove', hold, {passive:false});
+  addEventListener('keydown', e => {
+    if (!menuOpen() || e.target.closest('input,textarea')) return;
+    if (e.key === ' ' && e.target.closest('button,a')) return;            // Space still presses a focused button/link
+    if ([' ','PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key)) e.preventDefault();
+  });
 
   /* ---------- Clients + Collaborators ---------- */
   // Only Agbobly has real copy in the design; the rest are placeholders until content is ready
