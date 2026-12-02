@@ -61,7 +61,7 @@ body.projects .logo-wrap{transform:translateY(0);color:var(--ink)}
 .nav-row a{transition:opacity .25s ease,color .5s ease}
 @media (hover:hover){.nav-row:hover a{opacity:.45}.nav-row a:hover{opacity:1}}
 .nav-row a.on{color:var(--red)}
-body:not(.projects):not(.info) .nav-row a.on{color:inherit}
+body:not(.projects):not(.info):not(.clients) .nav-row a.on{color:inherit}
 .filters{margin-top:10px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .5s ease,transform .5s var(--ease)}
 body.projects.plp-in .filters{opacity:1;transform:none;pointer-events:auto}
 .contact{position:fixed;right:24px;top:24px;z-index:50;color:#fff;transition:color .7s ease,opacity .6s}
@@ -237,6 +237,65 @@ body.info .ipage{display:block}
 @media (hover:hover){.i-link:hover{color:var(--red)}.i-link:hover svg{transform:translateX(4px)}}
 .m-only{display:none}
 
+/* ---------- Clients + Collaborators ---------- */
+body.clients{overflow:auto}
+body.clients .hero{opacity:0;pointer-events:none}
+body.clients .logo-wrap{transform:translateY(0)}
+/* once the white content reaches the header, the header turns solid and dark (like Projects) */
+body.clients.cc-solid .head-bg{opacity:1}
+body.clients.cc-solid .logo-wrap,body.clients.cc-solid .nav,body.clients.cc-solid .contact{color:var(--ink)}
+.cpage{display:none;position:relative;opacity:0;transition:opacity .6s ease}
+body.clients .cpage{display:block}
+.cpage.in{opacity:1}
+.cpage.leaving{opacity:0;transition:opacity .4s ease}
+.c-hero{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.c-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-hero>img.m{display:none}
+.c-title{position:absolute;left:24px;top:calc(50% - 22px);color:#fff;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.c-body{position:relative;background:#fff;padding-top:24px}
+.c-intro{padding:0 24px;font-family:Life,Georgia,serif;font-weight:400;font-size:40px;line-height:44px;letter-spacing:-.8px}
+/* Designers / Partners: sits under the intro, then locks under the main nav (same row as the Projects filters) */
+.c-sub{position:sticky;top:24px;z-index:46;display:flex;gap:4px;margin-top:24px;padding:24px 24px 24px var(--navx);background:#fff;line-height:14px;letter-spacing:-.14px}
+.c-sub a{transition:color .3s ease}
+.c-sub a.on{color:var(--red)}
+@media (hover:hover){.c-sub a:not(.on):hover{opacity:.45}}
+.c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0 24px}
+.c-card{position:relative;aspect-ratio:448/597;overflow:hidden;color:#fff;background:#222}
+.c-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-card>img.crop{max-width:none;object-fit:fill}
+.c-card::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 80%,rgba(0,0,0,var(--g,.5)))}
+.c-card::after{content:"";position:absolute;inset:0;background:rgba(20,20,20,.6);opacity:0;transition:opacity .5s ease}
+/* Hover: the name slides from the bottom to the top and the details fade in behind it */
+.c-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:24px;
+  transform:translateY(calc(100% - 92px));transition:transform .7s var(--ease)}
+.c-name{display:flex;justify-content:space-between;align-items:flex-start;font-size:40px;line-height:44px;letter-spacing:-.8px}
+.c-plus{display:none}
+.c-more,.c-meta{opacity:0;transition:opacity .25s ease}
+.c-more h4{font-size:24px;line-height:26.4px;letter-spacing:-.72px}
+.c-more p{font-family:Life,Georgia,serif;font-weight:400;font-size:24px;line-height:26.4px;letter-spacing:-.48px}
+.c-meta{display:flex;gap:24px;align-items:center;font-size:24px;line-height:26.4px;letter-spacing:-.72px}
+.c-meta span{display:flex;align-items:center;gap:8px}
+.c-meta svg{flex:none;fill:currentColor}
+.c-meta .pin{width:17px;height:24px}
+.c-meta .glb{width:24px;height:24px}
+@media (hover:hover) and (min-width:768px){
+  .c-card:hover::after{opacity:1}
+  .c-card:hover .c-in{transform:none}
+  .c-card:hover .c-more,.c-card:hover .c-meta{opacity:1;transition:opacity .45s ease .2s}
+}
+.c-fill{display:none}
+.c-logos{display:grid;grid-template-columns:repeat(4,minmax(0,240px));justify-content:space-between;row-gap:68px;padding:96px 96px 96px}
+.c-logo{display:flex;flex-direction:column;gap:16px}
+.c-box{position:relative;aspect-ratio:3/2;background:var(--ink);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.c-lg{position:relative;overflow:hidden}
+.c-lg img{position:absolute;max-width:none}
+.c-lg.cover img{inset:0;width:100%;height:100%;object-fit:cover}
+.c-mask{display:block;background:#fff;-webkit-mask:url(assets/img/cc/l-nothing.png) center/contain no-repeat;mask:url(assets/img/cc/l-nothing.png) center/contain no-repeat}
+.c-lname{line-height:14px;letter-spacing:-.14px}
+/* Mobile pop-up */
+body.menu-lock{overflow:hidden}
+.c-pop{display:none}
+
 /* ---------- Mobile-only pieces (hidden on desktop) ---------- */
 .burger,.menu,.mhead,.mlist{display:none}
 
@@ -375,6 +434,41 @@ body.info .ipage{display:block}
   .i-how .i-h3 span:first-child{display:none}
   .m-only{display:inline}
   .d-only{display:none}
+
+  /* Clients + Collaborators */
+  body.clients.cc-solid:not(.menu-open) .burger{color:var(--ink)}
+  body.clients.cc-solid.menu-open .logo-wrap{color:#fff}
+  .c-hero>img.d{display:none}
+  .c-hero>img.m{display:block}
+  .c-title{font-size:24px;line-height:26.4px;letter-spacing:-.72px;top:calc(50vh - 13px);top:calc(50svh - 13px)}
+  .c-body{margin-top:-116px}
+  .c-intro{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+  .c-sub{top:40px;padding:24px}
+  .c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c-card{aspect-ratio:161/215;cursor:pointer}
+  .c-in{transform:none;justify-content:flex-end;padding:8px 12px}
+  .c-name{font-size:14px;line-height:18px;letter-spacing:-.14px}
+  .c-plus{display:block}
+  .c-more,.c-meta{display:none}
+  .c-fill{display:flex;align-items:center;justify-content:center;aspect-ratio:161/215}
+  .c-fill .i-ph{width:55px;height:83.5px;background:none}
+  .c-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:96px 24px}
+  /* Tap a card: pop-up with the details */
+  .c-pop{display:flex;align-items:center;position:fixed;inset:0;z-index:80;padding:24px;background:rgba(20,20,20,.8);opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .c-pop.on{opacity:1;pointer-events:auto}
+  .c-panel{width:100%;max-height:100%;overflow:auto;background:#fff;color:var(--ink);padding:24px;display:flex;flex-direction:column;gap:96px;
+    transform:translateY(16px);transition:transform .5s var(--ease)}
+  .c-pop.on .c-panel{transform:none}
+  .c-panel:focus{outline:none}
+  .c-ptop{display:flex;justify-content:space-between;align-items:flex-start;font-size:24px;line-height:26.4px;letter-spacing:-.72px}
+  .c-x{position:relative;width:24px;height:18px;flex:none}
+  .c-x::before,.c-x::after{content:"";position:absolute;left:0;top:8px;width:24px;height:2px;background:currentColor;transform:rotate(37deg) scaleX(1.25)}
+  .c-x::after{transform:rotate(-37deg) scaleX(1.25)}
+  .c-pop .c-more,.c-pop .c-meta{display:flex;opacity:1}
+  .c-pop .c-more{flex-direction:column}
+  .c-pop .c-more h4,.c-pop .c-more p,.c-pop .c-meta{font-size:18px;line-height:21.6px;letter-spacing:-.36px}
+  .c-pop .c-meta .pin{width:10px;height:14px}
+  .c-pop .c-meta .glb{width:14px;height:14px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -421,7 +515,7 @@ body.info .ipage{display:block}
   <div class="nav-row">
     <a href="#projects" class="on" id="toProjects">Projects,</a>
     <a href="#info" id="toInfo">Information,</a>
-    <a href="#" data-noop>Clients + Collaborators</a>
+    <a href="#clients" id="toClients">Clients + Collaborators</a>
   </div>
   <div class="nav-row filters" id="filters">
     <a href="#" class="on" data-f="all">All,</a>
@@ -439,7 +533,7 @@ body.info .ipage{display:block}
   <div class="menu-links">
     <a href="#projects" id="mToProjects">Projects,</a>
     <a href="#info" id="mToInfo">Information,</a>
-    <a href="#" data-noop>Clients + Collaborators</a>
+    <a href="#clients" id="mToClients">Clients + Collaborators</a>
   </div>
   <div class="menu-foot">
     <a href="#" class="serif" data-noop>Get In Touch</a>
@@ -587,6 +681,27 @@ body.info .ipage{display:block}
     <div class="i-end"></div>
   </div>
 </main>
+
+<main class="cpage" id="clients">
+  <div class="c-hero">
+    <img class="d" src="assets/img/cc/hero.jpg" alt="" loading="lazy">
+    <img class="m" src="assets/img/cc/hero-m.jpg" alt="" loading="lazy">
+    <h1 class="c-title">Clients + Collaborators</h1>
+  </div>
+  <div class="c-body" id="cBody">
+    <p class="c-intro">The Carpool Group strategically unites CFDA + Vogue-recognized fashion designers with unexpected yet iconic cross-industry partners. Our designers come with devoted communities, strong social fandoms, outsized earned media value, and the kind of authentic cultural cachet that traditional advertising can't manufacture.</p>
+    <nav class="c-sub" id="cSub"><a href="#" class="on" data-c="0">Designers,</a><a href="#" data-c="1">Partners</a></nav>
+    <div class="c-grid" id="cGrid"></div>
+    <div class="c-logos" id="cLogos"></div>
+  </div>
+</main>
+<div class="c-pop" id="cPop" aria-hidden="true">
+  <div class="c-panel" role="dialog" aria-modal="true" aria-labelledby="cpName" tabindex="-1">
+    <div class="c-ptop"><span id="cpName"></span><button class="c-x" id="cpX" aria-label="Close"></button></div>
+    <div class="c-more"><h4 id="cpCat"></h4><p id="cpDesc"></p></div>
+    <div class="c-meta" id="cpMeta"></div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -812,20 +927,21 @@ body.info .ipage{display:block}
   /* ---------- 5. Page transition: Home -> Projects ---------- */
   let navT = [];
   const clearNav = () => { navT.forEach(clearTimeout); navT = []; };
-  const info = $('#info');
-  const page = () => body.classList.contains('projects') ? 'projects' : body.classList.contains('info') ? 'info' : 'home';
-  const setNavOn = p => { ['#toProjects','#toInfo'].forEach(s => $(s).classList.toggle('on', s === '#to' + p)); };
+  const info = $('#info'), clients = $('#clients');
+  const page = () => ['projects','info','clients'].find(p => body.classList.contains(p)) || 'home';
+  const setNavOn = p => { ['#toProjects','#toInfo','#toClients'].forEach(s => $(s).classList.toggle('on', s === '#to' + p)); };
   // Fade out whichever sub-page is showing, then hand over to the next one
   function leaveCurrent(delay, next){
     const p = page();
     if (!isMobile()) logo.classList.add('mono');
     body.classList.remove('logo-open','plp-in');
     if (p === 'home') { next(); return; }
-    (p === 'projects' ? plp : info).classList.add('leaving');
+    ({projects:plp, info, clients})[p].classList.add('leaving');
+    closePop();
     navT.push(setTimeout(() => {
       scrollTo({top:0});
-      plp.classList.remove('in','leaving'); info.classList.remove('in','leaving');
-      body.classList.remove('projects','info','info-solid','scrolled');
+      [plp, info, clients].forEach(el => el.classList.remove('in','leaving'));
+      body.classList.remove('projects','info','info-solid','clients','cc-solid','scrolled');
       body.style.removeProperty('--dim');
       next();
     }, delay));
@@ -852,6 +968,17 @@ body.info .ipage{display:block}
       requestAnimationFrame(() => requestAnimationFrame(() => info.classList.add('in')));
     });
   }
+  function goClients(){
+    if (page() === 'clients' || body.classList.contains('intro')) return;
+    clearNav(); stop(); body.classList.add('paused'); setNavOn('Clients');
+    leaveCurrent(450, () => {
+      scrollTo(0,0);
+      clients.classList.remove('in');
+      body.classList.add('clients');
+      ccScroll();
+      requestAnimationFrame(() => requestAnimationFrame(() => clients.classList.add('in')));
+    });
+  }
   let leaving = false;
   function goHome(){
     if (page() === 'home' || leaving) return;
@@ -869,6 +996,7 @@ body.info .ipage{display:block}
   }
   $('#toProjects').addEventListener('click', e => { e.preventDefault(); goProjects(); });
   $('#toInfo').addEventListener('click', e => { e.preventDefault(); goInfo(); });
+  $('#toClients').addEventListener('click', e => { e.preventDefault(); goClients(); });
   $('#logoWrap').addEventListener('click', e => { e.preventDefault(); if (body.classList.contains('menu-open')) { setMenu(false); } goHome(); });
 
   /* ---------- Mobile menu ---------- */
@@ -886,6 +1014,10 @@ body.info .ipage{display:block}
   $('#mToInfo').addEventListener('click', e => {
     e.preventDefault(); setMenu(false);
     if (page() === 'info') scrollTo({top:0, behavior:'smooth'}); else goInfo();
+  });
+  $('#mToClients').addEventListener('click', e => {
+    e.preventDefault(); setMenu(false);
+    if (page() === 'clients') scrollTo({top:0, behavior:'smooth'}); else goClients();
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   // Crossing the breakpoint: put the logo in the right state for that layout
@@ -959,10 +1091,80 @@ body.info .ipage{display:block}
   document.addEventListener('click', e => { if (!e.target.closest('.i-head')) closeMenus(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 
-  // Footer is shared with the Information page
-  { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); info.append(f); }
+  /* ---------- Clients + Collaborators ---------- */
+  // Only Agbobly has real copy in the design; the rest are placeholders until content is ready
+  const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+  const DESIGNERS = [
+    {n:'Agbobly', cat:'Women & Mens Apparel', desc:'Agbobly is a luxury fashion brand founded in 2020 by Togolese designer Jacques Agbobly, known for its handcrafted, story-driven knitwear and designs that blend African heritage with contemporary style.', loc:'NYC', web:'agbobly.com'},
+    {n:'Aknvas'},{n:'Alix of Bohemia'},{n:'Batsheva'},{n:'esmé'},{n:'FANG NYC'},
+    {n:'Gabe Gordon', crop:'width:105.58%;height:118.83%;left:-5.58%;top:-18.76%'},
+    {n:'Gauntlett Cheng', crop:'width:221.41%;height:110.05%;left:-60.77%;top:-10.05%'},
+    {n:'Ian Charms', g:.3},{n:'Jane Wade'},{n:'Kate Barton'},{n:'Kim Shui'},{n:'le PÈRE'},{n:'LL, LLC'},
+    {n:'Melitta Baumeister'},{n:'Mila Sullivan'},{n:'Private Policy'},{n:'Puppets'},{n:'Sebastien Ami'},{n:'Shao'},{n:'Tyler McGillivary'},
+  ].map((d, i) => ({cat:'Category', desc:LOREM, loc:'NYC', web:'website.com', ...d, img:`assets/img/cc/d${String(i + 1).padStart(2,'0')}.jpg`}));
+  const PIN = '<svg class="pin" viewBox="0 0 17 24"><path d="M2.49 2.53C5.81-.84 11.19-.84 14.51 2.53c2.89 2.93 3.31 7.53 1.02 10.96L8.5 24 1.47 13.49C-.82 10.06-.39 5.46 2.49 2.53ZM8.5 2.98a5.18 5.18 0 1 0 0 10.35 5.18 5.18 0 0 0 0-10.35Z"/></svg>';
+  const GLOBE = '<svg class="glb" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0c6.29 0 11.45 4.84 11.96 11H24v2h-.04C23.45 19.16 18.29 24 12 24S.55 19.16.04 13H0v-2h.04C.55 4.84 5.71 0 12 0Zm-2.98 13c.1 2.7.6 5.05 1.29 6.72.39.94.81 1.57 1.17 1.94.17.17.31.26.4.3.07.04.11.04.12.04s.05 0 .13-.04c.08-.04.22-.13.39-.3.36-.37.78-1 1.17-1.94.7-1.67 1.19-4.02 1.29-6.72H9.02Zm-6.97 0a10.01 10.01 0 0 0 6.91 8.53C7.87 19.53 7.14 16.47 7.02 13H2.05Zm14.93 0c-.12 3.47-.86 6.53-1.94 8.53A10.01 10.01 0 0 0 21.95 13h-4.97ZM8.96 2.47A10.01 10.01 0 0 0 2.05 11h4.97c.12-3.47.85-6.53 1.94-8.53ZM12 2c-.01 0-.05 0-.13.04-.08.04-.22.13-.39.3-.36.37-.78 1-1.17 1.94C9.61 5.95 9.12 8.3 9.02 11h5.96c-.1-2.7-.6-5.05-1.29-6.72-.39-.94-.81-1.57-1.17-1.94a1.4 1.4 0 0 0-.4-.3C12.05 2 12.01 2 12 2Zm3.04.47c1.09 2 1.82 5.06 1.94 8.53h4.97a10.01 10.01 0 0 0-6.91-8.53Z"/></svg>';
+  const meta = d => `<span>${PIN}${d.loc}</span><span>${GLOBE}${d.web}</span>`;
+  $('#cGrid').innerHTML = DESIGNERS.map((d, i) => `
+    <article class="c-card" data-i="${i}" ${d.g ? `style="--g:${d.g}"` : ''}>
+      <img ${d.crop ? `class="crop" style="${d.crop}"` : ''} src="${d.img}" alt="" loading="lazy">
+      <div class="c-in">
+        <h3 class="c-name"><span>${d.n}</span><span class="c-plus" aria-hidden="true">+</span></h3>
+        <div class="c-more"><h4>${d.cat}</h4><p>${d.desc}</p></div>
+        <div class="c-meta">${meta(d)}</div>
+      </div>
+    </article>`).join('') +
+    // mobile only: the car fills the last cell of the two-column grid
+    `<div class="c-fill" aria-hidden="true"><div class="i-ph"><img class="crop" src="assets/img/info/small.jpg" alt="" style="width:234.78%;height:155%;left:-66.81%;top:-27.5%"></div></div>`;
+  // Partner logos (white on black). Inner box sizes/crops are from the Figma frames, as % of the 240px tile.
+  const LOGOS = {
+    nothing: ['Nothing Technology', '<span class="c-mask" style="width:78.3%;aspect-ratio:622/166"></span>'],
+    standard: ['The Standard', '<div class="c-lg" style="width:78.3%;aspect-ratio:264/46"><img src="assets/img/cc/l-standard.png" alt="" style="width:123.48%;height:234.78%;left:-11.74%;top:-67.39%"></div>'],
+    lyft: ['Lyft', '<div class="c-lg" style="width:48.1%;aspect-ratio:82/54"><img src="assets/img/cc/l-lyft.png" alt="" style="width:170.73%;height:183.66%;left:-35.37%;top:-42.76%"></div>'],
+    nike: ['Nike', '<div class="c-lg" style="width:59.7%;aspect-ratio:132/70"><img src="assets/img/cc/l-nike.png" alt="" style="width:100.66%;height:108.57%;left:-.33%;top:-8.57%"></div>'],
+    docusign: ['Docusign', '<div class="c-lg cover" style="width:78.3%;aspect-ratio:934/244"><img src="assets/img/cc/l-docusign.png" alt=""></div>'],
+    adidas: ['Adidas', '<div class="c-lg" style="width:51.6%;aspect-ratio:238/146"><img src="assets/img/cc/l-adidas.png" alt="" style="width:100%;height:123.36%;left:0;top:-11.68%"></div>'],
+  };
+  $('#cLogos').innerHTML = ['nothing','standard','lyft','nike','docusign','adidas','nothing','standard','lyft','nike','docusign','adidas','nothing','standard','lyft','nike']
+    .map(k => `<div class="c-logo"><div class="c-box">${LOGOS[k][1]}</div><span class="c-lname">${LOGOS[k][0]}</span></div>`).join('');
 
-  addEventListener('scroll', () => { body.classList.toggle('scrolled', scrollY > 20); infoScroll(); }, {passive:true});
+  // Header turns solid once the white content reaches it; subnav follows the section in view
+  const cBody = $('#cBody'), cSub = $('#cSub'), cGrid = $('#cGrid'), cLogos = $('#cLogos');
+  const subLinks = [...cSub.querySelectorAll('a')];
+  function ccScroll(){
+    if (page() !== 'clients') return;
+    body.classList.toggle('cc-solid', cBody.getBoundingClientRect().top <= (isMobile() ? 64 : 80));
+    const k = cLogos.getBoundingClientRect().top <= cSub.getBoundingClientRect().bottom + 2 ? 1 : 0;
+    subLinks.forEach((a, j) => a.classList.toggle('on', j === k));
+  }
+  addEventListener('resize', ccScroll);
+  subLinks.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = +a.dataset.c ? cLogos : cGrid;
+    const stuck = parseFloat(getComputedStyle(cSub).top) + cSub.offsetHeight;   // land just under the locked subnav
+    scrollTo({top: target.getBoundingClientRect().top + scrollY - stuck + (+a.dataset.c ? 72 : 0), behavior:'smooth'});
+  }));
+
+  // Mobile: tap a card for the pop-up
+  const cPop = $('#cPop');
+  function openPop(d){
+    $('#cpName').textContent = d.n; $('#cpCat').textContent = d.cat; $('#cpDesc').textContent = d.desc; $('#cpMeta').innerHTML = meta(d);
+    cPop.classList.add('on'); cPop.setAttribute('aria-hidden', false); body.classList.add('menu-lock');
+    cPop.querySelector('.c-panel').focus({preventScroll:true});
+  }
+  function closePop(){ cPop.classList.remove('on'); cPop.setAttribute('aria-hidden', true); body.classList.remove('menu-lock'); }
+  cGrid.addEventListener('click', e => {
+    const card = e.target.closest('.c-card');
+    if (card && isMobile()) openPop(DESIGNERS[+card.dataset.i]);
+  });
+  cPop.addEventListener('click', e => { if (e.target === cPop || e.target.closest('#cpX')) closePop(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+
+  // Footer is shared with the Information and Clients pages
+  { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); info.append(f); }
+  { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); cBody.append(f); }
+
+  addEventListener('scroll', () => { body.classList.toggle('scrolled', scrollY > 20); infoScroll(); ccScroll(); }, {passive:true});
   document.querySelectorAll('[data-noop]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop(); else if (page() === 'home' && !body.classList.contains('intro')) { const i = cur; cur = -1; show(i); play(); }
