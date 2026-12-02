@@ -617,11 +617,13 @@ body.case .spage{display:block}
   </div>
   <div class="nav-row filters" id="filters">
     <a href="#" class="on" data-f="all">All,</a>
-    <a href="#" data-f="Runway Integration">Runway Integration,</a>
-    <a href="#" data-f="Product Innovation">Product Innovation,</a>
-    <a href="#" data-f="Editorial Campaign">Editorial Campaign,</a>
-    <a href="#" data-f="Social Content">Social Content,</a>
-    <a href="#" data-f="Event">Event</a>
+    <a href="#" data-f="Runway">Runway,</a>
+    <a href="#" data-f="IRL Activation">IRL Activation,</a>
+    <a href="#" data-f="Event">Event,</a>
+    <a href="#" data-f="Capsule Collection">Capsule Collection,</a>
+    <a href="#" data-f="Product Collab">Product Collab,</a>
+    <a href="#" data-f="Gifting">Gifting,</a>
+    <a href="#" data-f="Social Campaign">Social Campaign</a>
   </div>
 </nav>
 <a class="contact ui" href="#" data-noop>Get In Touch</a>
@@ -655,11 +657,13 @@ body.case .spage{display:block}
       <h1>Projects</h1>
       <div class="mfilters">
         <a href="#" class="on" data-f="all">All,</a>
-        <a href="#" data-f="Runway Integration">Runway Integration,</a>
-        <a href="#" data-f="Product Innovation">Product Innovation,</a>
-        <a href="#" data-f="Editorial Campaign">Editorial Campaign,</a>
-        <a href="#" data-f="Social Content">Social Content,</a>
-        <a href="#" data-f="Event">Event</a>
+        <a href="#" data-f="Runway">Runway,</a>
+        <a href="#" data-f="IRL Activation">IRL Activation,</a>
+        <a href="#" data-f="Event">Event,</a>
+        <a href="#" data-f="Capsule Collection">Capsule Collection,</a>
+        <a href="#" data-f="Product Collab">Product Collab,</a>
+        <a href="#" data-f="Gifting">Gifting,</a>
+        <a href="#" data-f="Social Campaign">Social Campaign</a>
       </div>
     </div>
     <div class="gtog">
@@ -906,10 +910,12 @@ body.case .spage{display:block}
   ].map(([a,b,s,img,pos],i)=>({n:i+1,a,b,s,img,pos}));
   PROJECTS[1].cs = 'nothing';   // projects with a case study open it when clicked
   // Placeholder mapping from project subtitle to filter category (prototype only)
-  const cats = s => /Runway/.test(s) ? ['Runway Integration'] :
-                    /Capsule/.test(s) ? ['Product Innovation'] :
-                    /Social/.test(s) ? ['Social Content','Editorial Campaign'] :
-                    /Event/.test(s) ? ['Event'] : [];
+  // Placeholder mapping from project subtitle to filter (prototype only): no project is tagged IRL Activation,
+  // Product Collab or Gifting yet, so those borrow the Event / Capsule projects until real tags exist
+  const cats = s => /Runway/.test(s) ? ['Runway'] :
+                    /Capsule/.test(s) ? ['Capsule Collection','Product Collab','Gifting'] :
+                    /Social/.test(s) ? ['Social Campaign'] :
+                    /Event/.test(s) ? ['Event','IRL Activation'] : [];
   const ADDL = [['JanSport','Gabe Gordon','FW26','Runway'],['Nothing Technology','Jane/Wade','SS26','Runway'],
     ...Array(9).fill(['Lorem Ipsum','Lorem Ipsum','SS24','Runway'])];
 
