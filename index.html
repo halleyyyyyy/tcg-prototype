@@ -73,16 +73,13 @@ body.projects.plp-in .filters{opacity:1;transform:none;pointer-events:auto}
 body.projects .nav,body.projects .contact{color:var(--ink)}
 body.logo-open .nav{transform:translateX(calc(var(--navx-open) - var(--navx)))}
 body.projects .nav{transition:transform .85s var(--ease),color .7s ease,opacity .6s,translate .45s var(--ease)}
-/* Header hides when scrolling down and slides back in when scrolling up (every page).
+/* Header hides when scrolling down and slides back in when scrolling up (case study only; other pages keep a fixed header).
    Each piece keeps its own transitions and adds the slide. */
 body .logo-wrap{transition:transform 1.1s var(--ease-io),color .7s ease,translate .45s var(--ease)}
 body .nav{transition:transform .8s var(--ease),color .7s ease,opacity .6s,translate .45s var(--ease)}
 body .contact{transition:color .7s ease,opacity .6s,translate .45s var(--ease)}
 body .head-bg{transition:opacity .5s,translate .45s var(--ease)}
 body.nav-hidden .logo-wrap,body.nav-hidden .nav,body.nav-hidden .contact,body.nav-hidden .head-bg,body.nav-hidden .burger{translate:0 -130px}
-/* pinned subnavs move with the hiding header */
-.c-sub{transition:top .45s var(--ease)}
-body.nav-hidden .c-sub{top:-70px}
 
 /* ---------- Intro curtain ---------- */
 .curtain{position:fixed;inset:0;background:var(--red);z-index:55;opacity:1;transition:opacity .6s ease}
@@ -555,8 +552,6 @@ body.case .spage{display:block}
   body .logo-wrap{transition:transform .9s var(--ease-io),color .5s ease,translate .45s var(--ease)}
   body .burger{transition:color .5s ease,opacity .8s ease,translate .45s var(--ease)}
   body.menu-open .logo-wrap,body.menu-open .burger{translate:0 0}
-  .i-head{transition:top .45s var(--ease)}
-  body.nav-hidden .i-head{top:0}
 
   /* Clients + Collaborators */
   body.clients.cc-solid:not(.menu-open) .burger{color:var(--ink)}
@@ -1340,9 +1335,7 @@ body.case .spage{display:block}
       e.preventDefault(); e.stopPropagation();
       closeMenus();
       const target = secs[+a.dataset.j];
-      // scrolling down hides the header, so on mobile the section header pins at the very top; scrolling up it sits under the bar
-      const down = target.getBoundingClientRect().top > 0;
-      const stick = isMobile() && !down ? 40 : 0;
+      const stick = parseFloat(getComputedStyle(h).top) || 0;     // header sticks at 0 (desktop) or under the mobile bar
       scrollTo({top: target.getBoundingClientRect().top + scrollY - stick + 1, behavior:'smooth'});
     }));
   });
@@ -1412,9 +1405,7 @@ body.case .spage{display:block}
   subLinks.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const target = +a.dataset.c ? cLogos : cGrid;
-    // jumping down hides the header (and this subnav with it), so land 24px from the top; jumping up, land under the subnav
-    const down = target.getBoundingClientRect().top > cSub.getBoundingClientRect().bottom;
-    const stuck = down ? 24 : (isMobile() ? 40 : 24) + cSub.offsetHeight;
+    const stuck = parseFloat(getComputedStyle(cSub).top) + cSub.offsetHeight;   // land just under the locked subnav
     // both anchors land with the first row right under the locked subnav (24px below its text; the logo wall skips its 96px top padding)
     scrollTo({top: target.getBoundingClientRect().top + scrollY - stuck + (+a.dataset.c ? 96 : 0), behavior:'smooth'});
   }));
@@ -1493,12 +1484,12 @@ body.case .spage{display:block}
   { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); cBody.append(f); }
   { const f = $('.foot').cloneNode(true); f.querySelector('#footLogo').removeAttribute('id'); $('#csBody').append(f); }
 
-  // Header hides on scroll down and slides back in on scroll up. Ignores tiny movements, stays put near the top
+  // Case study only: the header hides on scroll down and slides back in on scroll up. Ignores tiny movements, stays put near the top
   // of the page and while the mobile menu is open.
   let lastY = scrollY;
   function navOnScroll(){
     const y = scrollY, dy = y - lastY;
-    if (y < 120 || body.classList.contains('menu-open')) { body.classList.remove('nav-hidden'); lastY = y; return; }
+    if (page() !== 'case' || y < 120 || body.classList.contains('menu-open')) { body.classList.remove('nav-hidden'); lastY = y; return; }
     if (Math.abs(dy) < 8) return;
     body.classList.toggle('nav-hidden', dy > 0);
     lastY = y;
