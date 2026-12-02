@@ -253,8 +253,10 @@ body.clients .cpage{display:block}
 .c-hero>img.m{display:none}
 .c-title{position:absolute;left:24px;top:calc(50% - 22px);color:#fff;font-size:40px;line-height:44px;letter-spacing:-.8px}
 /* "Scroll" prompt, lower left of the Information and Clients heroes; fades once the page moves */
-.s-hint{position:absolute;z-index:2;left:24px;bottom:24px;color:#fff;font-size:14px;line-height:14px;letter-spacing:-.14px;transition:opacity .4s ease}
+.s-hint{position:absolute;z-index:2;left:24px;bottom:24px;display:flex;align-items:center;gap:8px;color:#fff;font-size:14px;line-height:14px;letter-spacing:-.14px;transition:opacity .4s ease}
 body.scrolled .s-hint{opacity:0}
+/* same arrow as Get In Touch, turned to point down */
+.s-hint svg{width:13px;height:15px;transform:rotate(90deg)}
 .c-body{position:relative;background:#fff;padding-top:24px}
 .c-intro{padding:0 24px;font-family:Life,Georgia,serif;font-weight:400;font-size:40px;line-height:44px;letter-spacing:-.8px}
 /* Designers / Partners: sits under the intro, then locks under the main nav (same row as the Projects filters) */
@@ -597,7 +599,7 @@ body.menu-lock{overflow:hidden}
       <img class="m" src="assets/img/info/hero-m.jpg" alt="" loading="lazy">
       <div class="i-shade"></div>
       <h1 class="i-title">Information</h1>
-      <span class="s-hint" aria-hidden="true">Scroll</span>
+      <span class="s-hint" aria-hidden="true">Scroll <svg viewBox="0 0 13.19 15" fill="currentColor" stroke="currentColor"><path d="M0.5 6.087H10.385L9.334 7.179L7.862 8.681L8.663 9.5L12.5 5.5L8.663 1.5L7.862 2.319L9.334 3.821L10.385 4.913L0.5 4.913V6.087Z"/></svg></span>
       <div class="i-cta" id="iCta">
         <p>Ready to hop in?</p>
         <a href="#" data-noop>Get In Touch <svg viewBox="0 0 13.19 15" fill="currentColor" stroke="currentColor"><path d="M0.5 6.087H10.385L9.334 7.179L7.862 8.681L8.663 9.5L12.5 5.5L8.663 1.5L7.862 2.319L9.334 3.821L10.385 4.913L0.5 4.913V6.087Z"/></svg></a>
@@ -688,7 +690,7 @@ body.menu-lock{overflow:hidden}
     <img class="d" src="assets/img/cc/hero.jpg" alt="" loading="lazy">
     <img class="m" src="assets/img/cc/hero-m.jpg" alt="" loading="lazy">
     <h1 class="c-title">Clients + Collaborators</h1>
-    <span class="s-hint" aria-hidden="true">Scroll</span>
+    <span class="s-hint" aria-hidden="true">Scroll <svg viewBox="0 0 13.19 15" fill="currentColor" stroke="currentColor"><path d="M0.5 6.087H10.385L9.334 7.179L7.862 8.681L8.663 9.5L12.5 5.5L8.663 1.5L7.862 2.319L9.334 3.821L10.385 4.913L0.5 4.913V6.087Z"/></svg></span>
   </div>
   <div class="c-body" id="cBody">
     <p class="c-intro">The Carpool Group strategically unites CFDA + Vogue-recognized fashion designers with unexpected yet iconic cross-industry partners. Our designers come with devoted communities, strong social fandoms, outsized earned media value, and the kind of authentic cultural cachet that traditional advertising can't manufacture.</p>
