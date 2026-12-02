@@ -270,7 +270,7 @@ body.clients .cpage{display:block}
   transform:translateY(calc(100% - 92px));transition:transform .7s var(--ease)}
 .c-name{display:flex;justify-content:space-between;align-items:flex-start;font-size:40px;line-height:44px;letter-spacing:-.8px}
 .c-plus{display:none}
-.c-more,.c-meta{opacity:0;transition:opacity .25s ease}
+/* details ride up with the name (no fade): at rest they sit below the card edge, clipped */
 .c-more h4{font-size:24px;line-height:26.4px;letter-spacing:-.72px}
 .c-more p{font-family:Life,Georgia,serif;font-weight:400;font-size:24px;line-height:26.4px;letter-spacing:-.48px}
 .c-meta{display:flex;gap:24px;align-items:center;font-size:24px;line-height:26.4px;letter-spacing:-.72px}
@@ -281,16 +281,12 @@ body.clients .cpage{display:block}
 @media (hover:hover) and (min-width:768px){
   .c-card:hover::after{opacity:1}
   .c-card:hover .c-in{transform:none}
-  .c-card:hover .c-more,.c-card:hover .c-meta{opacity:1;transition:opacity .45s ease .2s}
 }
 .c-fill{display:none}
 .c-logos{display:grid;grid-template-columns:repeat(4,minmax(0,240px));justify-content:space-between;row-gap:68px;padding:96px 96px 96px}
 .c-logo{display:flex;flex-direction:column;gap:16px}
-.c-box{position:relative;aspect-ratio:3/2;background:var(--ink);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
-.c-lg{position:relative;overflow:hidden}
-.c-lg img{position:absolute;max-width:none}
-.c-lg.cover img{inset:0;width:100%;height:100%;object-fit:cover}
-.c-mask{display:block;background:#fff;-webkit-mask:url(assets/img/cc/l-nothing.png) center/contain no-repeat;mask:url(assets/img/cc/l-nothing.png) center/contain no-repeat}
+.c-box{aspect-ratio:3/2;background:#141414;overflow:hidden}
+.c-box img{width:100%;height:100%;object-fit:cover}
 .c-lname{line-height:14px;letter-spacing:-.14px}
 /* Mobile pop-up */
 body.menu-lock{overflow:hidden}
@@ -1116,17 +1112,16 @@ body.menu-lock{overflow:hidden}
     </article>`).join('') +
     // mobile only: the car fills the last cell of the two-column grid
     `<div class="c-fill" aria-hidden="true"><div class="i-ph"><img class="crop" src="assets/img/info/small.jpg" alt="" style="width:234.78%;height:155%;left:-66.81%;top:-27.5%"></div></div>`;
-  // Partner logos (white on black). Inner box sizes/crops are from the Figma frames, as % of the 240px tile.
-  const LOGOS = {
-    nothing: ['Nothing Technology', '<span class="c-mask" style="width:78.3%;aspect-ratio:622/166"></span>'],
-    standard: ['The Standard', '<div class="c-lg" style="width:78.3%;aspect-ratio:264/46"><img src="assets/img/cc/l-standard.png" alt="" style="width:123.48%;height:234.78%;left:-11.74%;top:-67.39%"></div>'],
-    lyft: ['Lyft', '<div class="c-lg" style="width:48.1%;aspect-ratio:82/54"><img src="assets/img/cc/l-lyft.png" alt="" style="width:170.73%;height:183.66%;left:-35.37%;top:-42.76%"></div>'],
-    nike: ['Nike', '<div class="c-lg" style="width:59.7%;aspect-ratio:132/70"><img src="assets/img/cc/l-nike.png" alt="" style="width:100.66%;height:108.57%;left:-.33%;top:-8.57%"></div>'],
-    docusign: ['Docusign', '<div class="c-lg cover" style="width:78.3%;aspect-ratio:934/244"><img src="assets/img/cc/l-docusign.png" alt=""></div>'],
-    adidas: ['Adidas', '<div class="c-lg" style="width:51.6%;aspect-ratio:238/146"><img src="assets/img/cc/l-adidas.png" alt="" style="width:100%;height:123.36%;left:0;top:-11.68%"></div>'],
-  };
-  $('#cLogos').innerHTML = ['nothing','standard','lyft','nike','docusign','adidas','nothing','standard','lyft','nike','docusign','adidas','nothing','standard','lyft','nike']
-    .map(k => `<div class="c-logo"><div class="c-box">${LOGOS[k][1]}</div><span class="c-lname">${LOGOS[k][0]}</span></div>`).join('');
+  // Partner logos: each file is a full 3:2 tile (white logo on the site black)
+  const LOGOS = [
+    ['Docusign','docusign'],['Nothing Technology','nothing'],['The Standard','the-standard'],['Lyft','lyft'],
+    ['Nike','nike'],['Adidas','adidas'],['Method','method'],['MAC','mac'],
+    ['Patrón','patron'],['Red Bull','red-bull'],['Tinder','tinder'],['JanSport','jansport'],
+    ['HydroJug','hydrojug'],['Oribe','oribe'],['Pinterest','pinterest'],['Coachella','coachella'],
+    ['Bloom','bloom'],['Google','google'],['Meta','meta'],['TAO Group','tao-group'],
+  ];
+  $('#cLogos').innerHTML = LOGOS.map(([name, f]) =>
+    `<div class="c-logo"><div class="c-box"><img src="assets/img/cc/logos/${f}.jpg" alt="${name} logo" loading="lazy"></div><span class="c-lname">${name}</span></div>`).join('');
 
   // Header turns solid once the white content reaches it; subnav follows the section in view
   const cBody = $('#cBody'), cSub = $('#cSub'), cGrid = $('#cGrid'), cLogos = $('#cLogos');
