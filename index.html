@@ -146,7 +146,7 @@ body.projects .plp{display:block}
 
 .foot{background:var(--red);color:#fff;position:relative;height:175px;padding:24px}
 .foot .logo{--s:1.738;cursor:default}
-.foot .blurb{position:absolute;left:61.6667vw;top:30px;width:380px;font-family:Life,Georgia,serif;font-weight:400;font-size:14px;line-height:18px}
+.foot .blurb{position:absolute;left:61.6667vw;top:30px;width:min(380px,calc(38.3333vw - 132px));font-family:Life,Georgia,serif;font-weight:400;font-size:14px;line-height:18px}
 .foot .legal{position:absolute;left:24px;bottom:22px;display:flex;gap:24px;font-family:Life,Georgia,serif;font-weight:400}
 .foot .links{position:absolute;left:61.6667vw;bottom:22px;font-family:Life,Georgia,serif;font-weight:400;line-height:19px}
 .foot .links2{position:absolute;left:73.3333vw;bottom:22px;line-height:19px}
@@ -240,6 +240,23 @@ body.info .ipage{display:block}
 /* ---------- Mobile-only pieces (hidden on desktop) ---------- */
 .burger,.menu,.mhead,.mlist{display:none}
 
+/* ---------- Footer: switches to the stacked mobile layout below 1240px (the desktop layout collides earlier than the rest of the site) ---------- */
+@media (max-width:1239px){
+  .foot{height:auto;display:grid;grid-template-columns:1fr 1fr;row-gap:48px;padding:24px;font-size:14px;line-height:18px}
+  .foot>*{position:static!important}
+  .foot .blurb{grid-column:1/-1;grid-row:1;width:auto;font-size:14px;line-height:18px;letter-spacing:-.24px}
+  .foot .links{grid-column:1;grid-row:2;line-height:26px}
+  .foot .links2{grid-column:2;grid-row:2;line-height:26px}
+  /* footer wordmark spans the full content width at any phone size */
+  .foot .logo{grid-column:1/-1;grid-row:3;--u:calc((100vw - 48px)/402);height:calc(var(--u)*32)}
+  .foot .logo .w{height:calc(var(--u)*40);width:calc(var(--u)*var(--fw))}
+  .foot .logo .w svg{width:calc(var(--u)*var(--fw))}
+  .foot .logo .w-the,.foot .logo .w-car{margin-right:calc(var(--u)*15.06)}
+  .foot .car{grid-column:1;grid-row:4;width:55px;height:84px;transform:none}
+  .foot .legal{grid-column:2;grid-row:4;flex-direction:column;gap:8px}
+  .foot .blurb{max-width:520px}
+}
+
 /* ---------- Mobile (≤767px) ---------- */
 @media (max-width:767px){
   body{font-size:14px;line-height:14px}
@@ -329,19 +346,6 @@ body.info .ipage{display:block}
   .mlist p{display:flex;gap:8px}
   .mlist p+p{margin-top:4px;font-family:Life,Georgia,serif;font-weight:400;gap:4px}
 
-  /* Footer */
-  .foot{height:auto;display:grid;grid-template-columns:1fr 1fr;row-gap:48px;padding:24px;font-size:14px;line-height:18px}
-  .foot>*{position:static!important}
-  .foot .blurb{grid-column:1/-1;grid-row:1;width:auto;font-size:14px;line-height:18px;letter-spacing:-.24px}
-  .foot .links{grid-column:1;grid-row:2;line-height:26px}
-  .foot .links2{grid-column:2;grid-row:2;line-height:26px}
-  /* footer wordmark spans the full content width at any phone size */
-  .foot .logo{grid-column:1/-1;grid-row:3;--u:calc((100vw - 48px)/402);height:calc(var(--u)*32)}
-  .foot .logo .w{height:calc(var(--u)*40);width:calc(var(--u)*var(--fw))}
-  .foot .logo .w svg{width:calc(var(--u)*var(--fw))}
-  .foot .logo .w-the,.foot .logo .w-car{margin-right:calc(var(--u)*15.06)}
-  .foot .car{grid-column:1;grid-row:4;width:55px;height:84px;transform:none}
-  .foot .legal{grid-column:2;grid-row:4;flex-direction:column;gap:8px}
 
   /* Information */
   body.info .logo-wrap,body.info .burger{filter:none}
