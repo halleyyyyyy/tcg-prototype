@@ -80,6 +80,10 @@ body .nav{transition:transform .8s var(--ease),color .7s ease,opacity .6s,transl
 body .contact{transition:color .7s ease,opacity .6s,translate .45s var(--ease)}
 body .head-bg{transition:opacity .5s,translate .45s var(--ease)}
 body.nav-hidden .logo-wrap,body.nav-hidden .nav,body.nav-hidden .contact,body.nav-hidden .head-bg,body.nav-hidden .burger{translate:0 -130px}
+/* Case study: over the hero the header stays put and the white content slides up over it (like Information).
+   Once fully covered it is tucked away unseen, then hides/shows with scroll direction as a solid white header. */
+body.case.cs-under:not(.menu-open) .cs-body{z-index:62}
+body.nav-snap .logo-wrap,body.nav-snap .nav,body.nav-snap .contact,body.nav-snap .head-bg,body.nav-snap .burger{transition:none!important}
 
 /* ---------- Intro curtain ---------- */
 .curtain{position:fixed;inset:0;background:var(--red);z-index:55;opacity:1;transition:opacity .6s ease}
@@ -1139,7 +1143,7 @@ body.case .spage{display:block}
     navT.push(setTimeout(() => {
       scrollTo({top:0});
       [plp, info, clients, caseEl].forEach(el => el.classList.remove('in','leaving'));
-      body.classList.remove('projects','info','info-solid','clients','cc-solid','case','cs-solid','scrolled','nav-hidden');
+      body.classList.remove('projects','info','info-solid','clients','cc-solid','case','cs-solid','cs-under','scrolled','nav-hidden');
       body.style.removeProperty('--dim');
       next();
     }, delay));
@@ -1429,7 +1433,9 @@ body.case .spage{display:block}
   const csHero = caseEl.querySelector('.cs-hero'), csBody = $('#csBody');
   function csScroll(){
     if (page() !== 'case') return;
-    body.classList.toggle('cs-solid', csBody.getBoundingClientRect().top <= (isMobile() ? 64 : 80));
+    const covered = csBody.getBoundingClientRect().top <= 0;        // the white content has fully covered the header
+    body.classList.toggle('cs-solid', covered);
+    body.classList.toggle('cs-under', !covered);
   }
   addEventListener('resize', csScroll);
   grid.addEventListener('click', e => { const card = e.target.closest('.card.has-cs'); if (card) goCase(card); });
@@ -1486,10 +1492,18 @@ body.case .spage{display:block}
 
   // Case study only: the header hides on scroll down and slides back in on scroll up. Ignores tiny movements, stays put near the top
   // of the page and while the mobile menu is open.
-  let lastY = scrollY;
+  let lastY = scrollY, wasCovered = false;
   function navOnScroll(){
     const y = scrollY, dy = y - lastY;
-    if (page() !== 'case' || y < 120 || body.classList.contains('menu-open')) { body.classList.remove('nav-hidden'); lastY = y; return; }
+    const covered = page() === 'case' && body.classList.contains('cs-solid');
+    if (!covered || body.classList.contains('menu-open')) { body.classList.remove('nav-hidden'); lastY = y; wasCovered = covered; return; }
+    if (!wasCovered) {
+      // the content has just slid over the header: tuck it away instantly (it's behind the content, so nothing is seen)
+      wasCovered = true; lastY = y;
+      body.classList.add('nav-snap', 'nav-hidden');
+      requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove('nav-snap')));
+      return;
+    }
     if (Math.abs(dy) < 8) return;
     body.classList.toggle('nav-hidden', dy > 0);
     lastY = y;
