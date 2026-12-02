@@ -1188,7 +1188,8 @@ body.menu-lock{overflow:hidden}
     e.preventDefault();
     const target = +a.dataset.c ? cLogos : cGrid;
     const stuck = parseFloat(getComputedStyle(cSub).top) + cSub.offsetHeight;   // land just under the locked subnav
-    scrollTo({top: target.getBoundingClientRect().top + scrollY - stuck + (+a.dataset.c ? 72 : 0), behavior:'smooth'});
+    // both anchors land with the first row right under the locked subnav (24px below its text; the logo wall skips its 96px top padding)
+    scrollTo({top: target.getBoundingClientRect().top + scrollY - stuck + (+a.dataset.c ? 96 : 0), behavior:'smooth'});
   }));
 
   // Mobile: tap a card for the pop-up
