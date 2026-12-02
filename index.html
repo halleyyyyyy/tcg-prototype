@@ -89,6 +89,10 @@ body.projects .hero{opacity:0;pointer-events:none}
 .slide img{width:100%;height:100%;object-fit:cover}
 .hero-title{position:absolute;left:var(--navx);right:24px;top:calc(50% - 10px);display:flex;justify-content:space-between;align-items:flex-start;color:#fff;font-size:26px;line-height:26px;z-index:2}
 .ht-left{display:flex;gap:24px;white-space:nowrap}
+/* Slides with a case study: both halves of the title open it, and hovering either turns both red */
+.hero-title{transition:opacity .8s ease,color .25s ease}   /* keeps the .ui fade */
+.hero-title.has-cs .ht-left,.hero-title.has-cs .ht-right{cursor:pointer}
+@media (hover:hover){.hero-title.has-cs:has(.ht-left:hover,.ht-right:hover){color:var(--red)}}
 .swap{transition:opacity .38s ease,transform .55s var(--ease)}
 .swap.out{opacity:0;transform:translateX(-10px)}
 .swap.pre{opacity:0;transform:translateX(12px);transition:none}
@@ -104,7 +108,7 @@ body.projects .hero{opacity:0;pointer-events:none}
 .dot.on .prog{animation:ring var(--slide) linear forwards}
 body.paused .dot.on .prog{animation-play-state:paused}
 @keyframes ring{to{stroke-dashoffset:0}}
-body.projects .hero-title,body.projects .dots{opacity:0}
+body.projects .hero-title,body.projects .dots,body.case .hero-title,body.case .dots{opacity:0}
 
 
 /* ---------- Project listing ---------- */
@@ -889,7 +893,7 @@ body.case .spage{display:block}
   /* ---------- Data ---------- */
   const SLIDES = [
     {a:'JanSport', b:'Gabe Gordon', s:'FW26 Runway', img:'hero-jansport.jpg'},
-    {a:'Nothing Technology', b:'Jane Wade', s:'SS26 Runway', img:'02-nothing.jpg'},
+    {a:'Nothing Technology', b:'Jane Wade', s:'SS26 Runway', img:'02-nothing.jpg', cs:'nothing'},
     {a:'Nike', b:'Jane/Wade', s:'FW25 Runway', img:'05-nike.jpg'},
     {a:'Method', b:'Batsheva', s:'FW25 Social Campaign', img:'06-method.jpg'},
     {a:'Docusign', b:'Jane/Wade', s:'SS24 Runway', img:'16-docusign.jpg'},
@@ -972,6 +976,7 @@ body.case .spage{display:block}
       el.classList.remove('on');
       if (k === i) { void el.offsetWidth; el.classList.add('on'); }
     });
+    $('.hero-title').classList.toggle('has-cs', !!SLIDES[i].cs);   // slides with a case study: the title opens it
     swap(htL, leftHTML(SLIDES[i]));
     setTimeout(() => swap(htR, SLIDES[i].s), 60);
   }
@@ -1171,6 +1176,9 @@ body.case .spage{display:block}
     if (page() === 'case' || body.classList.contains('intro')) return;
     clearNav(); stop(); body.classList.add('paused'); setNavOn('Projects');
     const img = card && card.querySelector('.ph img');
+    // From the homepage slideshow the slide photo is already full screen and is the same shot as the case hero,
+    // so the case study opens straight underneath and the slideshow simply fades off it
+    if (page() === 'home') { leaveCurrent(0, () => { scrollTo(0,0); openCase(false); }); return; }
     if (!img || isMobile() || page() !== 'projects') { leaveCurrent(450, () => { scrollTo(0,0); openCase(true); }); return; }
     const r = img.getBoundingClientRect();
     const fly = Object.assign(document.createElement('img'), {src: img.currentSrc || img.src, className: 'cs-fly', alt: ''});
@@ -1410,6 +1418,7 @@ body.case .spage{display:block}
   }
   addEventListener('resize', csScroll);
   grid.addEventListener('click', e => { const card = e.target.closest('.card.has-cs'); if (card) goCase(card); });
+  [htL, htR].forEach(el => el.addEventListener('click', () => { if (SLIDES[cur] && SLIDES[cur].cs) goCase(); }));
   $('#csBack').addEventListener('click', e => { e.preventDefault(); goProjects(); });
 
   // Marquee: always drifting left. Drag (mouse or finger) or swipe a trackpad sideways to scrub it;
