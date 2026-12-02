@@ -298,7 +298,8 @@ body.scrolled .s-hint{opacity:0}
   .c-card:hover .c-in{transform:none}
 }
 .c-fill{display:none}
-.c-logos{display:grid;grid-template-columns:repeat(4,minmax(0,240px));justify-content:space-between;row-gap:68px;padding:96px 96px 96px}
+/* same grid as the Projects cards: card width, gaps and side margins all from --col / --gut, rows 52px apart */
+.c-logos{display:grid;grid-template-columns:repeat(4,var(--col));column-gap:var(--gut);row-gap:52px;padding:96px var(--gut)}
 .c-logo{display:flex;flex-direction:column;gap:16px}
 .c-box{aspect-ratio:3/2;background:#141414;overflow:hidden}
 .c-box img{width:100%;height:100%;object-fit:cover}
@@ -464,7 +465,7 @@ body.menu-lock{overflow:hidden}
   .c-more,.c-meta{display:none}
   .c-fill{display:flex;align-items:center;justify-content:center;aspect-ratio:161/215}
   .c-fill .i-ph{width:55px;height:83.5px;background:none}
-  .c-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:96px 24px}
+  .c-logos{grid-template-columns:1fr 1fr;column-gap:23px;row-gap:24px;padding:96px 24px}   /* matches the mobile Projects grid */
   /* Tap a card: pop-up with the details */
   .c-pop{display:flex;align-items:center;position:fixed;inset:0;z-index:80;padding:24px;background:rgba(20,20,20,.8);opacity:0;pointer-events:none;transition:opacity .35s ease}
   .c-pop.on{opacity:1;pointer-events:auto}
